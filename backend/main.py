@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import os
-from typing import Any
+from typing import Any, Literal
 
 from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, UploadFile
@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field
 
 load_dotenv()
 
+from modules.agriculture import agriculture_chat
 from modules.auth_manager import authenticate_user, register_user
 from modules.claim_extractor import extract_factual_claims
 from modules.database_manager import get_verification_history, save_verification
@@ -309,3 +310,34 @@ def history(limit: int = 50, session: dict[str, Any] = Depends(get_session)):
         return {"items": records}
     except Exception as error:
         raise HTTPException(status_code=500, detail=f"Unable to load history: {error}")
+
+
+
+class AgricultureMessage(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str = Field(max_length=5000)
+
+
+class AgriculturePayload(BaseModel):
+    question: str = Field(min_length=1, max_length=3000)
+    history: list[AgricultureMessage] = Field(default_factory=list, max_length=8)
+    language: Literal["English", "Marathi", "Hindi"] = "Marathi"
+    provider: Literal["Auto", "Gemini", "Llama", "OpenAI GPT"] = "Auto"
+    location: str = Field(default="", max_length=100)
+    state: str = Field(default="", max_length=80)
+    district: str = Field(default="", max_length=80)
+    commodity: str = Field(default="", max_length=80)
+    sources: list[Literal["weather", "climate", "market"]] = Field(default_factory=list, max_length=3)
+    photo: str | None = Field(default=None, max_length=5_600_000)
+
+
+@app.post("/api/agriculture/chat")
+def agri_chat(payload: AgriculturePayload, session: dict[str, Any] = Depends(get_session)):
+    if not payload.question.strip():
+        raise HTTPException(status_code=400, detail="Enter an agriculture question.")
+    try:
+        return agriculture_chat(payload.question.strip(), [m.model_dump() for m in payload.history],
+            payload.language, payload.provider, payload.location, payload.state, payload.district,
+            payload.commodity, payload.sources, payload.photo)
+    except ValueError as error:
+        raise HTTPException(status_code=400, detail=str(error))

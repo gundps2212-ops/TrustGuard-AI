@@ -33,3 +33,38 @@ This migration adds a React + TypeScript frontend and a FastAPI API while retain
 - The frontend stores the Supabase session in localStorage for this first migration. For production, prefer secure, httpOnly cookies and add rate limiting, request-size limits, HTTPS, and structured server-side logging.
 - The dashboard trend chart currently displays clearly-labelled illustrative sample data; replace it with date-grouped history once the database query includes the required aggregation.
 - PDF verification is an API endpoint; wire a drag-and-drop uploader into the UI as a follow-up.
+
+
+## Agriculture AI workspace
+
+The new Agriculture chatbot is an authenticated React page alongside AI verification and verification history. It keeps the original Supabase and verification modules; no database migration is needed. The frontend now uses a neutral cream, sage and forest-green palette.
+
+### Configure providers
+Use the repository root `.env`. Reuse your existing `GEMINI_API_KEY`, `GROQ_API_KEY`, and `OPENAI_API_KEY`. Each key and enabled model is subject to its own provider limits and charges. The optional `GEMINI_MODEL_NAME`, `GROQ_MODEL_NAME`, and `OPENAI_MODEL_NAME` settings allow overrides for model availability. Auto tries the providers in sequence; a photo request only uses Gemini. No keys belong in the frontend.
+
+### Agricultural data
+- **Open-Meteo**: Forecast temperature, precipitation, winds, reference evapotranspiration and modelled shallow soil moisture. Location search uses Indian city/town names via Open-Meteo Geocoding. The selected location is shown with returned data; verify it matches your farm. See https://open-meteo.com/en/docs and https://open-meteo.com/en/docs/geocoding-api. Public endpoint usage is subject to provider terms.
+- **NASA POWER**: Recent historical daily regional climate estimates (temperature, precipitation and solar energy). See https://power.larc.nasa.gov/docs/services/api/temporal/daily/. This is not a field sensor or a forecast.
+- **AGMARKNET / data.gov.in**: Reported mandi prices. Create your own API key at https://data.gov.in/ and put it in `DATA_GOV_API_KEY` (optional). Enter matching English state, commodity and optionally district. See https://data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi. Check each record's arrival date. The API resource ID is `9ef84268-d588-465a-a308-a864a43d0070`.
+
+The user selects which data sources to query. Each source has a success, missing-input, empty or unavailable status. The AI receives actual returned rows, rather than invented live prices or forecasts. The chatbot answers in English, Marathi or Hindi, supports plant photo uploads (JPG/PNG/WebP, up to 4 MB), offers a model selector, and can send an answer to the existing verification form. A photo-based result is tentative; seek local agronomic advice and laboratory tests when needed. No automatic fact-verification score is claimed for chat responses.
+
+### New API
+`POST /api/agriculture/chat` requires the same Supabase authentication headers as existing protected endpoints. JSON fields:
+- `question`, `language` (English, Marathi, Hindi), `provider` (Auto, Gemini, Llama, OpenAI GPT)
+- optional `location`, `state`, `district`, `commodity`
+- `sources`: selected IDs from weather, climate, market
+- `history`: up to eight user/assistant messages
+- optional `photo`: validated image data URL (max 4 MB decoded)
+
+The response contains answer, provider/model, status, unavailable provider attempts, and structured source records. Chat history is scoped to a user and kept in browser session storage, not Supabase; image bytes are not saved there. On explicit photo upload, Gemini receives the image for analysis. Clear chat removes this tab's stored history.
+
+### Test
+From the repository root:
+```powershell
+python -m unittest discover -s tests -v
+cd frontend
+npm install
+npm run build
+```
+Unit tests mock data services and AI providers. Live API, Supabase login and browser/mobile behavior must also be tested with real configured keys.
