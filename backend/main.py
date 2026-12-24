@@ -341,3 +341,32 @@ def agri_chat(payload: AgriculturePayload, session: dict[str, Any] = Depends(get
             payload.commodity, payload.sources, payload.photo)
     except ValueError as error:
         raise HTTPException(status_code=400, detail=str(error))
+
+
+
+# ESP32-CAM uses the same authenticated workspace as the agriculture chatbot.
+from modules.esp32_camera import (
+    CameraBusyError, CameraCaptureError, CameraConfigError, camera_config, scan_plant,
+)
+
+
+class CameraScanPayload(BaseModel):
+    crop: str = Field(default="", max_length=100)
+    language: Literal["English", "Marathi", "Hindi"] = "Marathi"
+
+
+@app.get("/api/esp32/config")
+def get_camera_config(session: dict[str, Any] = Depends(get_session)):
+    return camera_config()
+
+
+@app.post("/api/esp32/scan")
+def esp32_scan(payload: CameraScanPayload, session: dict[str, Any] = Depends(get_session)):
+    try:
+        return scan_plant(payload.crop.strip(), payload.language)
+    except CameraConfigError as error:
+        raise HTTPException(status_code=503, detail=str(error))
+    except CameraBusyError as error:
+        raise HTTPException(status_code=409, detail=str(error))
+    except CameraCaptureError as error:
+        raise HTTPException(status_code=502, detail=str(error))
