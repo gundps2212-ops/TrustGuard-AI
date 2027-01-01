@@ -370,3 +370,45 @@ def esp32_scan(payload: CameraScanPayload, session: dict[str, Any] = Depends(get
         raise HTTPException(status_code=409, detail=str(error))
     except CameraCaptureError as error:
         raise HTTPException(status_code=502, detail=str(error))
+
+
+# Motor controller is a separate, explicitly authorized local device.
+from modules.robot_control import (
+    RobotBusyError, RobotConfigError, RobotConnectionError, request_robot, robot_config,
+)
+
+
+class RobotCommandPayload(BaseModel):
+    direction: Literal["forward", "backward", "left", "right", "stop"]
+    speed: int = Field(default=0, ge=0, le=65, strict=True)
+    sequence: int = Field(gt=0, strict=True)
+
+
+@app.get("/api/robot/config")
+def get_robot_config(session: dict[str, Any] = Depends(get_session)):
+    return robot_config(session["email"])
+
+
+def robot_request(session: dict[str, Any], direction: str | None = None, speed: int = 0, sequence: int | None = None):
+    try:
+        return request_robot(session["email"], direction, speed, sequence)
+    except RobotConfigError as error:
+        raise HTTPException(status_code=503, detail=str(error))
+    except PermissionError as error:
+        raise HTTPException(status_code=403, detail=str(error))
+    except RobotBusyError as error:
+        raise HTTPException(status_code=409, detail=str(error))
+    except RobotConnectionError as error:
+        raise HTTPException(status_code=502, detail=str(error))
+    except ValueError as error:
+        raise HTTPException(status_code=400, detail=str(error))
+
+
+@app.get("/api/robot/status")
+def robot_status(session: dict[str, Any] = Depends(get_session)):
+    return robot_request(session)
+
+
+@app.post("/api/robot/command")
+def robot_command(payload: RobotCommandPayload, session: dict[str, Any] = Depends(get_session)):
+    return robot_request(session, payload.direction, payload.speed, payload.sequence)

@@ -75,3 +75,7 @@ Unit tests mock data services and AI providers. Live API, Supabase login and bro
 The separate ESP32-CAM monitor page provides real local MJPEG video, JPEG capture, Gemini visual assessment, and opt-in repeating scans. Set `ESP32_CAM_IP` in the root .env and restart the API. The ESP32 must run the stock CameraWebServer exposing `/capture` on port 80 and `/stream` on port 81. See [ESP32-CAM setup and operation](hardware/ESP32_CAM_SETUP.md).
 
 New authenticated endpoints: `GET /api/esp32/config` and `POST /api/esp32/scan` (optional crop, language). Camera snapshots are kept in browser page memory and sent to Gemini for analysis, not saved to Supabase. Use the feature only on a trusted local network.
+
+## Agriculture robot drive
+
+A separate authenticated **Robot controls** page adds Wi-Fi manual drive, speed limits, Arduino-acknowledged ultrasonic distance and movement telemetry, stop/disarm, and the existing ESP32-CAM plant monitor on one screen. It targets an Arduino UNO with two L298N drivers and an ESP32 DevKit UART bridge (separate from the camera). The provided UNO firmware is manual-only and has short command timeout and forward obstacle guard. See [robot wiring, firmware, configuration and hardware acceptance checklist](hardware/ROBOT_SETUP.md). Existing AI, agriculture chat, Supabase and camera endpoints remain unchanged.
