@@ -1,28 +1,28 @@
 # TrustGuard robot drive — Arduino UNO + ESP32 DevKit + ESP32-CAM
 
-This is a **separate manual-drive firmware**, not an edit to your previous obstacle-avoidance sketch. Save your current UNO sketch first. The existing camera sketch is unchanged. Motion is intentionally limited to 20–65% PWM and short renewable commands. A PWM percentage is not measured wheel speed. Forward motion is inhibited when the front ultrasonic sensor reads 30 cm or less, or provides no valid echo; reverse and turns have no obstacle coverage. This is not a safety-rated robot controller.
+This is a **separate manual-drive firmware**, not an edit to your previous obstacle-avoidance sketch. Save your current UNO sketch first. The existing camera sketch is unchanged. Motion is intentionally limited to 20–65% PWM and short renewable commands. A PWM percentage is not measured wheel speed. Forward motion is inhibited when the front ultrasonic sensor reads 35 cm or less, or provides no valid echo; reverse and turns have no obstacle coverage. This is not a safety-rated robot controller.
 
-## 1. Hardware and wiring (proposed pin assignment)
+## 1. Hardware and wiring (existing pin assignment from supplied UNO sketch)
 
-The assumption is an Arduino UNO R3 (5 V logic), a classic ESP32 DevKit with GPIO25/26, two standard L298N dual-channel driver modules, four DC motors, an HC-SR04 and a servo holding the sensor. If your current wires differ, adapt the pin constants or rewire with all power disconnected. One L298N drives the **two left motors**, the other the **two right motors**; each motor gets its own output channel. Do **not** connect driver motor outputs together.
+The assumption is an Arduino UNO R3 (5 V logic), a classic ESP32 DevKit with GPIO25/26, two standard L298N dual-channel driver modules, four DC motors, an HC-SR04 and a servo holding the sensor. The pin assignment below matches the supplied Arduino sketch; existing motor, sensor and servo wiring can remain unchanged if it matches that sketch. Do not change or connect wiring while powered. One L298N drives the **two left motors**, the other the **two right motors**; each motor gets its own output channel. Do **not** connect driver motor outputs together.
 
-| UNO | Left L298N | Right L298N |
+| Driver input | Left L298N (Driver 1) — UNO pin | Right L298N (Driver 2) — UNO pin |
 | --- | --- | --- |
-| D5 (PWM) | ENA + ENB | — |
-| D7 | IN1 + IN3 | — |
-| D8 | IN2 + IN4 | — |
-| D6 (PWM) | — | ENA + ENB |
-| D9 | — | IN1 + IN3 |
-| D10 | — | IN2 + IN4 |
+| ENA | D3 | D6 |
+| IN1 | D2 | D9 |
+| IN2 | D4 | D10 |
+| IN3 | D7 | D12 |
+| IN4 | D8 | D13 |
+| ENB | D5 | D11 |
 | GND | GND | GND |
 
-Remove the ENA/ENB enable jumpers **before** connecting PWM. Install external 10 kΩ pulldowns from each tied enable line to GND so motors remain disabled during reset. Do not bridge the two drivers' onboard regulator outputs. Check voltage, stall current, module cooling, fusing and motor supply against the actual parts. Power the motors from their correctly rated, fused supply, not UNO or ESP32 pins. Fit an accessible physical motor-power cut-off. Use a suitable regulated logic supply and regulated servo supply, with common ground. Never connect a raw 12/15 V supply to a 5 V or 3.3 V pin. Verify polarity and measured voltage before connecting boards.
+Remove the ENA/ENB enable jumpers **before** connecting PWM. Install external 10 kΩ pulldowns from each independent enable line to GND so motors remain disabled during reset. Do not bridge the two drivers' onboard regulator outputs. Check voltage, stall current, module cooling, fusing and motor supply against the actual parts. Power the motors from their correctly rated, fused supply, not UNO or ESP32 pins. Fit an accessible physical motor-power cut-off. Use a suitable regulated logic supply and regulated servo supply, with common ground. Never connect a raw 12/15 V supply to a 5 V or 3.3 V pin. Verify polarity and measured voltage before connecting boards.
 
 | Sensor or link | Connection |
 | --- | --- |
-| HC-SR04 TRIG / ECHO | UNO D11 / D12 |
+| HC-SR04 TRIG / ECHO | UNO A1 / A2 |
 | HC-SR04 VCC / GND | regulated 5 V / common GND |
-| Servo signal | UNO D3 |
+| Servo signal | UNO A0 |
 | Servo power | suitable regulated supply rated for servo peak current; common ground |
 | UNO D1 TX → DevKit GPIO25 RX | **through a 5 V-to-3.3 V UART level translator** |
 | DevKit GPIO26 TX → UNO D0 RX | through a 3.3 V-to-5 V UART level translator |
@@ -35,7 +35,7 @@ Sources: [Arduino UNO Rev3](https://store.arduino.cc/products/arduino-uno-rev3/)
 ## 2. Upload the sketches
 
 1. Disconnect the motor power supply and lift the robot securely so no wheels can drive it away. Disconnect UNO D0/D1 from ESP32.
-2. In Arduino IDE, open `hardware/robot/UnoMotorController/UnoMotorController.ino`, select **Arduino Uno** and its actual COM port, then upload. Install Arduino's Servo library if missing. This sketch replaces the running UNO program; your old sketch remains separate if backed up.
+2. In Arduino IDE, open `hardware/robot/UnoMotorController/UnoMotorController.ino`, select **Arduino Uno** and its actual COM port, then upload. Install Arduino's Servo library if missing. This sketch replaces the running UNO program; your old automatic reverse/left/right obstacle-avoidance routine remains separate if backed up. It uses the same motor and sensor pins, but the UART is now 115200 baud (not the old 9600 debug UART). Automatic driving and servo sweeps are not part of this manual-only program.
 3. Open `hardware/robot/Esp32RobotBridge/Esp32RobotBridge.ino`. Select your actual ESP32 DevKit board/port. Set `WIFI_NAME`, `WIFI_PASSWORD` to the same 2.4 GHz Wi-Fi/hotspot as your PC and camera. Generate a random token locally (PowerShell):
 
    ```powershell
@@ -77,7 +77,7 @@ Open `http://localhost:5173`, sign in, and choose **Robot controls**. Click **Co
 - With motor supply off, check UART acknowledgment and ultrasonic distance on the dashboard. Verify wrong token and unconfigured email cannot control it.
 - Restore motor power with wheels raised, at 20% PWM. Verify forward, left, right, reverse and stop. If a side is reversed, turn power off and change its INVERT constant or motor polarity. If one motor on a side is reversed, correct that motor's output polarity. Verify actual wiring matches the code.
 - Verify no motion until enabled; release and check wheels stop. Disable browser Wi-Fi during a short pulse and check motion ceases within the configured 650 ms timeout plus normal sensor/loop latency, then physically cut power if it does not. A motor may coast after its enable is low; time/distance to rest depends on the hardware. Verify camera or AI requests cannot move the motors.
-- Place a clear obstacle within 30 cm of the forward sensor and test that the Arduino refuses forward motion; unplug the sensor and test again. Do not use this threshold as a guarantee against collisions. Test reverse/turn only in a clear space under direct supervision.
+- Place a clear obstacle within 35 cm of the forward sensor and test that the Arduino refuses forward motion; unplug the sensor and test again. Do not use this threshold as a guarantee against collisions. Test reverse/turn only in a clear space under direct supervision.
 - After the above checks, test slowly in a clear controlled area. No autonomous operation is enabled by these sketches.
 
 ## Protocol and APIs

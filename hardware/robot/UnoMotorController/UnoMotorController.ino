@@ -1,39 +1,46 @@
 // TrustGuard manual robot controller: Arduino UNO + two L298N modules.
+// Pin assignment matched to Pratik's existing four-motor autonomous sketch.
 // Disconnect UNO D0/D1 from ESP32 while uploading. See ROBOT_SETUP.md.
 #include <Servo.h>
 #include <stdio.h>
 #include <string.h>
 
-const uint8_t LEFT_EN = 5, LEFT_IN_A = 7, LEFT_IN_B = 8;
-const uint8_t RIGHT_EN = 6, RIGHT_IN_A = 9, RIGHT_IN_B = 10;
-const uint8_t TRIG = 11, ECHO = 12, SERVO_PIN = 3;
+// Each L298N drives two motors with independent IN and EN pins, as wired already.
+const uint8_t ENA1 = 3, IN1 = 2, IN2 = 4, IN3 = 7, IN4 = 8, ENB1 = 5;
+const uint8_t ENA2 = 6, IN5 = 9, IN6 = 10, IN7 = 12, IN8 = 13, ENB2 = 11;
+const uint8_t TRIG = A1, ECHO = A2, SERVO_PIN = A0;
 // Set true if the tested side spins backwards while the wheels are raised.
 const bool INVERT_LEFT = false, INVERT_RIGHT = false;
 const unsigned long COMMAND_TIMEOUT_MS = 650;
 const unsigned long SENSOR_PERIOD_MS = 100;
-const int STOP_DISTANCE_CM = 30;
+const int STOP_DISTANCE_CM = 35;
+const unsigned long SERVO_SETTLE_MS = 500;
 const int MIN_SPEED = 20, MAX_SPEED = 65;
 Servo scanServo;
 char direction = 'S';
 int appliedSpeed = 0, distanceCm = -1;
-unsigned long lastCommand = 0, lastSensor = 0, lastStop = 0;
+unsigned long lastCommand = 0, lastSensor = 0, lastStop = 0, servoCenteredAt = 0;
 char line[48];
 uint8_t lineLength = 0;
 bool discardLine = false;
 
 bool blocked() { return distanceCm < 0 || distanceCm <= STOP_DISTANCE_CM; }
 void stopMotors() {
-  analogWrite(LEFT_EN, 0); analogWrite(RIGHT_EN, 0);
-  digitalWrite(LEFT_IN_A, LOW); digitalWrite(LEFT_IN_B, LOW);
-  digitalWrite(RIGHT_IN_A, LOW); digitalWrite(RIGHT_IN_B, LOW);
+  analogWrite(ENA1, 0); analogWrite(ENB1, 0);
+  analogWrite(ENA2, 0); analogWrite(ENB2, 0);
+  const uint8_t inputs[] = {IN1, IN2, IN3, IN4, IN5, IN6, IN7, IN8};
+  for (uint8_t pin : inputs) digitalWrite(pin, LOW);
   if (direction != 'S') lastStop = millis();
   direction = 'S'; appliedSpeed = 0;
 }
-void side(uint8_t ena, uint8_t a, uint8_t b, int signedSpeed, bool invert) {
+void side(uint8_t ena, uint8_t enb, uint8_t a, uint8_t b, uint8_t c, uint8_t d, int signedSpeed, bool invert) {
   if (invert) signedSpeed = -signedSpeed;
   digitalWrite(a, signedSpeed > 0 ? HIGH : LOW);
   digitalWrite(b, signedSpeed < 0 ? HIGH : LOW);
-  analogWrite(ena, abs(signedSpeed) * 255L / 100);
+  digitalWrite(c, signedSpeed > 0 ? HIGH : LOW);
+  digitalWrite(d, signedSpeed < 0 ? HIGH : LOW);
+  const int pwm = abs(signedSpeed) * 255L / 100;
+  analogWrite(ena, pwm); analogWrite(enb, pwm);
 }
 void moveMotors(char d, int speed) {
   if (d == 'S') { stopMotors(); return; }
@@ -49,12 +56,12 @@ void moveMotors(char d, int speed) {
     case 'R': l = speed; r = -speed; break;
     default: stopMotors(); return;
   }
-  side(LEFT_EN, LEFT_IN_A, LEFT_IN_B, l, INVERT_LEFT);
-  side(RIGHT_EN, RIGHT_IN_A, RIGHT_IN_B, r, INVERT_RIGHT);
+  side(ENA1, ENB1, IN1, IN2, IN3, IN4, l, INVERT_LEFT);
+  side(ENA2, ENB2, IN5, IN6, IN7, IN8, r, INVERT_RIGHT);
   direction = d; appliedSpeed = speed; lastCommand = millis();
 }
 void sampleDistance() {
-  if (millis() - lastSensor < SENSOR_PERIOD_MS) return;
+  if (millis() - servoCenteredAt < SERVO_SETTLE_MS || millis() - lastSensor < SENSOR_PERIOD_MS) return;
   lastSensor = millis();
   digitalWrite(TRIG, LOW); delayMicroseconds(3);
   digitalWrite(TRIG, HIGH); delayMicroseconds(10); digitalWrite(TRIG, LOW);
@@ -97,10 +104,11 @@ void readSerial() {
 }
 void setup() {
   // ENA/ENB jumpers MUST be removed; external pulldowns keep enables low during reset.
-  const uint8_t outputs[] = {LEFT_EN, RIGHT_EN, LEFT_IN_A, LEFT_IN_B, RIGHT_IN_A, RIGHT_IN_B, TRIG};
+  const uint8_t outputs[] = {ENA1, ENB1, ENA2, ENB2, IN1, IN2, IN3, IN4, IN5, IN6, IN7, IN8, TRIG};
   for (uint8_t pin : outputs) { digitalWrite(pin, LOW); pinMode(pin, OUTPUT); }
   pinMode(ECHO, INPUT); stopMotors(); lastStop = millis();
   scanServo.attach(SERVO_PIN); scanServo.write(90); // front-facing sensor; verify its physical alignment
+  servoCenteredAt = millis();
   Serial.begin(115200);
 }
 void loop() {
