@@ -15,7 +15,10 @@ from urllib.parse import urlencode
 
 NETWORKS = tuple(ipaddress.ip_network(n) for n in ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"))
 DIRECTIONS = {"forward", "backward", "left", "right", "stop"}
+COMMANDS = DIRECTIONS | {"auto_start", "auto_keepalive"}
+AUTO_PHASES = {"checking_front", "forward", "reverse_pause", "reversing", "scanning_left", "scanning_right", "recentering", "turning", "waiting"}
 MAX_SPEED = 65
+AUTO_MAX_SPEED = 40
 _lock = threading.Lock()
 _latest_sequence = 0
 
@@ -55,7 +58,7 @@ def robot_config(email: str) -> dict:
         return {"configured": False, "message": str(exc)}
     if email.casefold() != owner:
         return {"configured": False, "message": "Robot controls are restricted to the configured operator."}
-    return {"configured": True, "ip": ip, "max_speed": MAX_SPEED,
+    return {"configured": True, "ip": ip, "max_speed": MAX_SPEED, "auto_max_speed": AUTO_MAX_SPEED,
             "message": "DevKit configured. Connect to check Arduino communication."}
 
 
@@ -66,12 +69,17 @@ def _parse_status(raw: bytes) -> dict:
         speed = data["speed"]
         distance = data["distance_cm"]
         blocked = data["blocked"]
+        mode = data["mode"]
+        phase = data["phase"]
         if (direction not in DIRECTIONS or type(speed) is not int or not 0 <= speed <= MAX_SPEED
                 or (direction == "stop") != (speed == 0)
                 or (distance is not None and (type(distance) is not int or not 1 <= distance <= 400))
-                or type(blocked) is not bool):
+                or type(blocked) is not bool
+                or mode not in {"manual", "auto"}
+                or (mode == "manual" and phase != "idle")
+                or (mode == "auto" and (phase not in AUTO_PHASES or speed > AUTO_MAX_SPEED))):
             raise ValueError
-        return {"direction": direction, "speed": speed, "distance_cm": distance, "blocked": blocked}
+        return {"direction": direction, "speed": speed, "distance_cm": distance, "blocked": blocked, "mode": mode, "phase": phase}
     except (ValueError, TypeError, KeyError, UnicodeDecodeError) as exc:
         raise RobotConnectionError("The DevKit returned invalid Arduino telemetry.") from exc
 
@@ -81,8 +89,9 @@ def request_robot(email: str, direction: str | None = None, speed: int = 0, sequ
     ip, token, owner = robot_settings()
     if email.casefold() != owner:
         raise PermissionError("Robot controls are restricted to the configured operator.")
-    if direction is not None and (direction not in DIRECTIONS or type(speed) is not int or not 0 <= speed <= MAX_SPEED
-            or (direction != "stop" and speed < 20)):
+    if direction is not None and (direction not in COMMANDS or type(speed) is not int or not 0 <= speed <= MAX_SPEED
+            or (direction != "stop" and speed < 20)
+            or (direction in {"auto_start", "auto_keepalive"} and speed > AUTO_MAX_SPEED)):
         raise ValueError("Invalid motor direction or speed.")
     if direction is not None and (type(sequence) is not int or sequence <= 0):
         raise ValueError("Missing command sequence.")

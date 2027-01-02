@@ -379,7 +379,7 @@ from modules.robot_control import (
 
 
 class RobotCommandPayload(BaseModel):
-    direction: Literal["forward", "backward", "left", "right", "stop"]
+    direction: Literal["forward", "backward", "left", "right", "stop", "auto_start", "auto_keepalive"]
     speed: int = Field(default=0, ge=0, le=65, strict=True)
     sequence: int = Field(gt=0, strict=True)
 

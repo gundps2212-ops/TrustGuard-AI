@@ -29,6 +29,9 @@ bool authorized() {
 const char* nameOf(char c) {
   switch(c) {case 'F': return "forward"; case 'B': return "backward"; case 'L': return "left"; case 'R': return "right"; case 'S': return "stop"; default: return nullptr;}
 }
+const char* phaseOf(char c) {
+  switch(c) {case 'I':return "idle";case 'C':return "checking_front";case 'F':return "forward";case 'P':return "reverse_pause";case 'B':return "reversing";case 'L':return "scanning_left";case 'R':return "scanning_right";case 'N':return "recentering";case 'T':return "turning";case 'W':return "waiting";default:return nullptr;}
+}
 void exchange(char command, int speed) {
   // One serial request, one matching acknowledgment. No retry of movement.
   while (Uno.available()) Uno.read();
@@ -46,10 +49,10 @@ void exchange(char command, int speed) {
     if(c=='\n') {
       if(!overflow && len) {
         line[len]='\0';
-        unsigned long actual=0; char dir=0; int pwm=0, cm=0, blocked=0, used=0;
-        if(sscanf(line,"S,%lu,%c,%d,%d,%d%n",&actual,&dir,&pwm,&cm,&blocked,&used)==5 && used>0 && line[used]=='\0' && actual==id && nameOf(dir) && pwm>=0 && pwm<=65 && ((dir=='S')==(pwm==0)) && (cm==-1 || (cm>=1 && cm<=400)) && (blocked==0 || blocked==1)) {
+        unsigned long actual=0; char dir=0, mode=0, phase=0; int pwm=0, cm=0, blocked=0, used=0;
+        if(sscanf(line,"S,%lu,%c,%d,%d,%d,%c,%c%n",&actual,&dir,&pwm,&cm,&blocked,&mode,&phase,&used)==7 && used>0 && line[used]=='\0' && actual==id && nameOf(dir) && pwm>=0 && pwm<=65 && ((dir=='S')==(pwm==0)) && (cm==-1 || (cm>=1 && cm<=400)) && (blocked==0 || blocked==1) && (mode=='M' || mode=='A') && phaseOf(phase) && ((mode=='M')==(phase=='I'))) {
           char distance[12]; if(cm<0) strcpy(distance,"null"); else snprintf(distance,sizeof(distance),"%d",cm);
-          char json[150]; snprintf(json,sizeof(json),"{\"direction\":\"%s\",\"speed\":%d,\"distance_cm\":%s,\"blocked\":%s}",nameOf(dir),pwm,distance,blocked?"true":"false");
+          char json[220]; snprintf(json,sizeof(json),"{\"direction\":\"%s\",\"speed\":%d,\"distance_cm\":%s,\"blocked\":%s,\"mode\":\"%s\",\"phase\":\"%s\"}",nameOf(dir),pwm,distance,blocked?"true":"false",mode=='A'?"auto":"manual",phaseOf(phase));
           server.send(200,"application/json",json); return;
         }
       }
@@ -64,11 +67,11 @@ void handleStatus() { if(authorized()) exchange(0,0); }
 void handleCommand() {
   if(!authorized()) return;
   String s=server.arg("direction"), p=server.arg("speed");
-  char c = s=="forward"?'F':s=="backward"?'B':s=="left"?'L':s=="right"?'R':s=="stop"?'S':0;
+  char c = s=="forward"?'F':s=="backward"?'B':s=="left"?'L':s=="right"?'R':s=="stop"?'S':s=="auto_start"?'A':s=="auto_keepalive"?'H':0;
   bool valid=p.length()>0 && p.length()<=2;
   for(int i=0;i<p.length();i++) if(!isdigit((unsigned char)p[i])) valid=false;
   int speed=p.toInt();
-  if(!c || !valid || (c=='S' ? speed!=0 : (speed<20 || speed>65))) {server.send(400,"application/json","{\"error\":\"Invalid command\"}");return;}
+  if(!c || !valid || (c=='S' ? speed!=0 : (speed<20 || speed>65 || ((c=='A'||c=='H')&&speed>40)))) {server.send(400,"application/json","{\"error\":\"Invalid command\"}");return;}
   exchange(c,speed);
 }
 void setup() {
