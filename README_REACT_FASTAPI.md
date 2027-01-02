@@ -79,3 +79,7 @@ New authenticated endpoints: `GET /api/esp32/config` and `POST /api/esp32/scan` 
 ## Agriculture robot drive
 
 A separate authenticated **Robot controls** page adds Wi-Fi manual and explicitly started automatic obstacle-avoidance drive, speed limits, Arduino-acknowledged ultrasonic distance and movement telemetry, stop/disarm, and the existing ESP32-CAM plant monitor on one screen. It targets an Arduino UNO with two L298N drivers and an ESP32 DevKit UART bridge (separate from the camera). The provided UNO firmware starts stopped; both modes use a short command timeout and the forward obstacle guard. Auto scans left/right while stopped and is capped at 40% PWM. See [robot wiring, firmware, configuration and hardware acceptance checklist](hardware/ROBOT_SETUP.md). Existing AI, agriculture chat, Supabase and camera endpoints remain unchanged.
+
+## Dual UNO field monitoring
+
+The robot now supports a separate Sensor UNO (flame, PIR, DHT11/DHT22, analog soil moisture, camera pan servo, soil probe servo) on the DevKit's other hardware UART. The motor UNO keeps ultrasonic/servo obstacle scanning and its original pin assignments. See [two-UNO setup and calibration](hardware/DUAL_UNO_SETUP.md). The DevKit default requires a fresh sensor-controller stow acknowledgment before movement; for motor-only bench setup with no probe, see the explicit option in the guide. Sensor values and servo acknowledgments appear under Robot controls; missing sensor values are not fabricated. Upload the new DevKit and Sensor UNO sketches.

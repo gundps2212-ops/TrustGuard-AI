@@ -412,3 +412,37 @@ def robot_status(session: dict[str, Any] = Depends(get_session)):
 @app.post("/api/robot/command")
 def robot_command(payload: RobotCommandPayload, session: dict[str, Any] = Depends(get_session)):
     return robot_request(session, payload.direction, payload.speed, payload.sequence)
+
+
+from modules.robot_sensors import request_sensors
+
+
+class ServoPayload(BaseModel):
+    device: Literal["camera", "probe"]
+    value: int = Field(ge=0, le=180, strict=True)
+    sequence: int = Field(gt=0, strict=True)
+
+
+def sensor_request(session: dict[str, Any], device: str | None = None, value: int | None = None, sequence: int | None = None):
+    try:
+        return request_sensors(session["email"], device, value, sequence)
+    except RobotConfigError as error:
+        raise HTTPException(status_code=503, detail=str(error))
+    except PermissionError as error:
+        raise HTTPException(status_code=403, detail=str(error))
+    except RobotBusyError as error:
+        raise HTTPException(status_code=409, detail=str(error))
+    except RobotConnectionError as error:
+        raise HTTPException(status_code=502, detail=str(error))
+    except ValueError as error:
+        raise HTTPException(status_code=400, detail=str(error))
+
+
+@app.get("/api/robot/sensors")
+def get_robot_sensors(session: dict[str, Any] = Depends(get_session)):
+    return sensor_request(session)
+
+
+@app.post("/api/robot/servo")
+def set_robot_servo(payload: ServoPayload, session: dict[str, Any] = Depends(get_session)):
+    return sensor_request(session, payload.device, payload.value, payload.sequence)

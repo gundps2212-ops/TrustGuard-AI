@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Bot, Gauge, Hand, Radio, ShieldAlert, Square, Wifi, WifiOff } from "lucide-react";
 import api from "./api";
 import Esp32Camera from "./Esp32Camera";
+import RobotSensors from "./RobotSensors";
 
 type Direction = "forward" | "backward" | "left" | "right" | "stop";
 type Motion = Exclude<Direction, "stop">;
@@ -166,6 +167,7 @@ export default function RobotControl() {
       <p className="cam-help">Manual keyboard: W A S D or arrows. Esc stops either mode. Use only within sight of the robot. The Arduino times out movement when commands cease; a physical motor-power switch remains essential.</p>
     </section>
     <section className="panel robot-telemetry"><div className="robot-title"><div><h3><Radio size={20}/> Robot telemetry</h3><p>Readings acknowledged by the Arduino.</p></div></div><div className="robot-readings"><div><span>Active mode</span><strong>{connected&&telemetry?telemetry.mode:"—"}</strong></div><div><span>Auto activity</span><strong>{connected&&telemetry?telemetry.phase.replace(/_/g," "):"—"}</strong></div><div><span>Movement</span><strong>{connected&&telemetry?telemetry.direction:"—"}</strong></div><div><span>Applied PWM</span><strong>{connected&&telemetry?`${telemetry.speed}%`:"—"}</strong></div><div><span>Front distance</span><strong>{connected&&telemetry?.distance_cm!=null?`${telemetry.distance_cm} cm`:"—"}</strong></div><div><span>Forward guard</span><strong className={connected&&telemetry?.blocked?"robot-warning":""}>{connected&&telemetry?(telemetry.blocked?"Blocked / no echo":"Clear"):"—"}</strong></div></div><div className="cam-notice"><ShieldAlert size={17}/> Front sensor is only an aid, not a safety system. Reverse and turns have no obstacle coverage. Keep people clear of the robot.</div><p className="cam-help">Camera and AI analysis below use the separate ESP32-CAM. They do not issue motor commands.</p></section>
+    <div className="robot-camera"><RobotSensors robotConnected={connected} driveActive={armed||!!holding||stopping||connecting}/></div>
     <div className="robot-camera"><Esp32Camera/></div>
   </div>;
 }

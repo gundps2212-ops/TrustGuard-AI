@@ -83,3 +83,7 @@ Open `http://localhost:5173`, sign in, and choose **Robot controls**. Click **Co
 ## Protocol and APIs
 
 `GET /api/robot/config`, `GET /api/robot/status`, `POST /api/robot/command` (JSON direction, speed and increasing epoch-millisecond `sequence`; stale movement is refused). `auto_start` and `auto_keepalive` are separate command values (max 40% PWM); `stop` exits both modes. All target only the configured private IPv4. Arduino serial protocol: `M,<id>,F|B|L|R|S|A|H,<speed>` for one bounded pulse or stop; `Q,<id>` for current telemetry; matching response `S,<id>,<direction>,<speed>,<distance_cm or -1>,<blocked 0/1>,<mode M/A>,<phase code>`. Motor timeout, obstacle decisions and movement sequencing run locally on the UNO. Both modes require the website heartbeat; no standalone offline movement is enabled. No implicit AI motor control.
+
+## Two-UNO upgrade
+
+If you have installed the second UNO, use the [two-Arduino sensor and servo setup](DUAL_UNO_SETUP.md). The current DevKit firmware defaults to requiring Sensor UNO telemetry and a stowed soil probe before allowing drive. The Motor UNO sketch and pins remain unchanged.

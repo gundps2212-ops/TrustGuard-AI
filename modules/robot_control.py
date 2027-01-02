@@ -121,6 +121,8 @@ def request_robot(email: str, direction: str | None = None, speed: int = 0, sequ
             headers["Content-Type"] = "application/x-www-form-urlencoded"
             connection.request("POST", "/command", body=urlencode({"direction": direction, "speed": speed}), headers=headers)
         response = connection.getresponse()
+        if response.status == 409:
+            raise RobotBusyError("Drive inhibited: Sensor UNO offline or soil probe not stowed. Stop, stow the probe, and reconnect.")
         if response.status != 200:
             raise RobotConnectionError("DevKit rejected the request or Arduino did not acknowledge it. Check the token and serial wiring.")
         data = response.read(2049)
