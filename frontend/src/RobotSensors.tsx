@@ -1,3 +1,4 @@
+import { useLanguage } from "./i18n";
 import { useEffect, useRef, useState } from "react";
 import { AlertTriangle, Camera, Droplets, Flame, RefreshCw, Sprout, Thermometer, Wifi, WifiOff } from "lucide-react";
 import api from "./api";
@@ -7,6 +8,7 @@ type Command = {id:number;device:"camera"|"probe";value:number;sentAt:number};
 let sequence=0;
 function errorText(e:any){return typeof e.response?.data?.detail === "string" ? e.response.data.detail : "Sensor controller could not be reached.";}
 export default function RobotSensors({driveActive,robotConnected}:{driveActive:boolean;robotConnected:boolean}){
+  const {t}=useLanguage();
   const [data,setData]=useState<SensorData|null>(null);
   const [error,setError]=useState("");
   const [notice,setNotice]=useState("");
@@ -47,19 +49,19 @@ export default function RobotSensors({driveActive,robotConnected}:{driveActive:b
     finally{sending.current=false;if(alive.current)setBusy(false);}
   }
   const locked=!data||!robotConnected||driveActive||busy||!!waiting||!!data?.pending_id;
-  return <section className="panel robot-sensors"><div className="robot-title"><div><h3><Sprout size={20}/> Field sensors &amp; servos</h3><p>Arduino UNO 2 · Live readings over the DevKit's second UART.</p></div><span className={`robot-status ${data?"online":""}`}>{data?<Wifi size={15}/>:<WifiOff size={15}/>} {data?"Sensor UNO online":"Sensor UNO offline"}</span></div>
-    <div className="robot-connect"><button className="cam-secondary" onClick={()=>void refresh()}><RefreshCw size={15}/> Refresh sensors</button></div>
-    {error&&<div className="cam-notice">{error}</div>}{data?.fire&&<div className="sensor-alert" role="alert"><Flame size={20}/><div><b>Possible flame detected</b><p>Check the area safely. This hobby sensor is not a certified fire alarm.</p></div></div>}
+  return <section className="panel robot-sensors"><div className="robot-title"><div><h3><Sprout size={20}/> {t("Field sensors & servos")}</h3><p>{t("Arduino UNO 2 · Live readings over the DevKit's second UART.")}</p></div><span className={`robot-status ${data?"online":""}`}>{data?<Wifi size={15}/>:<WifiOff size={15}/>} {data?t("Sensor UNO online"):t("Sensor UNO offline")}</span></div>
+    <div className="robot-connect"><button className="cam-secondary" onClick={()=>void refresh()}><RefreshCw size={15}/> {t("Refresh sensors")}</button></div>
+    {error&&<div className="cam-notice">{t(String(error))}</div>}{data?.fire&&<div className="sensor-alert" role="alert"><Flame size={20}/><div><b>{t("Possible flame detected")}</b><p>{t("Check the area safely. This hobby sensor is not a certified fire alarm.")}</p></div></div>}
     <div className="sensor-readings">
-      <div><Thermometer size={19}/><span>Temperature</span><strong>{data?.temperature_c!=null?`${data.temperature_c.toFixed(1)} °C`:"—"}</strong></div>
-      <div><Droplets size={19}/><span>Humidity</span><strong>{data?.humidity_percent!=null?`${data.humidity_percent.toFixed(1)}%`:"—"}</strong></div>
-      <div><Sprout size={19}/><span>Soil moisture</span><strong>{data?.soil_percent!=null?`${data.soil_percent}%`:data?.probe_ready?"Uncalibrated":"—"}</strong><small>{data?`ADC ${data.soil_raw}/1023`:"No reading"}</small></div>
-      <div><Flame size={19}/><span>Flame sensor</span><strong className={data?.fire?"robot-warning":""}>{data?(data.fire?"Detected":"Not detected"):"—"}</strong></div>
-      <div><AlertTriangle size={19}/><span>Motion (PIR)</span><strong>{data?(data.motion===null?"Warming up":data.motion?"Detected":"No motion"):"—"}</strong></div>
-      <div><Sprout size={19}/><span>Drive interlock</span><strong>{data?(data.travel_allowed?"Probe stowed":"Drive inhibited"):"—"}</strong></div>
+      <div><Thermometer size={19}/><span>{t("Temperature")}</span><strong>{data?.temperature_c!=null?`${data.temperature_c.toFixed(1)} °C`:"—"}</strong></div>
+      <div><Droplets size={19}/><span>{t("Humidity")}</span><strong>{data?.humidity_percent!=null?`${data.humidity_percent.toFixed(1)}%`:"—"}</strong></div>
+      <div><Sprout size={19}/><span>{t("Soil moisture")}</span><strong>{data?.soil_percent!=null?`${data.soil_percent}%`:data?.probe_ready?t("Uncalibrated"):"—"}</strong><small>{data?`ADC ${data.soil_raw}/1023`:t("No reading")}</small></div>
+      <div><Flame size={19}/><span>{t("Flame sensor")}</span><strong className={data?.fire?"robot-warning":""}>{data?(data.fire?t("Detected"):t("Not detected")):"—"}</strong></div>
+      <div><AlertTriangle size={19}/><span>{t("Motion (PIR)")}</span><strong>{data?(data.motion===null?t("Warming up"):data.motion?t("Detected"):t("No motion")):"—"}</strong></div>
+      <div><Sprout size={19}/><span>{t("Drive interlock")}</span><strong>{data?(data.travel_allowed?t("Probe stowed"):t("Drive inhibited")):"—"}</strong></div>
     </div>
-    <div className="sensor-servo-grid"><div className="sensor-servo"><h4><Camera size={18}/> Camera pan</h4><p>Commanded angle: {data?`${data.camera_angle}°`:"—"}</p><label htmlFor="camera-pan-angle">Pan angle <b>{angle}°</b></label><input id="camera-pan-angle" type="range" min={20} max={160} step={5} value={angle} disabled={locked} onChange={e=>{adjusted.current=true;setAngle(Number(e.target.value));}}/><button className="primary full" disabled={locked} onClick={()=>void servo("camera",angle)}>Apply angle</button></div><div className="sensor-servo"><h4><Sprout size={18}/> Soil probe</h4><p>{data?(data.probe_stowed?"Stow command settled":data.probe_ready?"Sample position settled":"Moving / position uncertain"):"No status"}</p><button className="cam-secondary" disabled={locked} onClick={()=>void servo("probe",1)}>Lower probe</button><button className="primary full" disabled={locked} onClick={()=>void servo("probe",0)}>Raise / stow probe</button></div></div>
-    {waiting&&<div className="cam-notice" role="status">Waiting for Sensor UNO acknowledgment…</div>}{notice&&<div className="cam-notice" role="status">{notice}</div>}
-    <p className="cam-help">Stop and disarm the robot before moving servos. Angles are commands, not measured positions. Calibrate the soil sensor and probe travel before use; verify stow physically.</p>
+    <div className="sensor-servo-grid"><div className="sensor-servo"><h4><Camera size={18}/> {t("Camera pan")}</h4><p>{t("Commanded angle:")} {data?`${data.camera_angle}°`:"—"}</p><label htmlFor="camera-pan-angle">{t("Pan angle")} <b>{angle}°</b></label><input id="camera-pan-angle" type="range" min={20} max={160} step={5} value={angle} disabled={locked} onChange={e=>{adjusted.current=true;setAngle(Number(e.target.value));}}/><button className="primary full" disabled={locked} onClick={()=>void servo("camera",angle)}>{t("Apply angle")}</button></div><div className="sensor-servo"><h4><Sprout size={18}/> {t("Soil probe")}</h4><p>{data?(data.probe_stowed?t("Stow command settled"):data.probe_ready?t("Sample position settled"):t("Moving / position uncertain")):t("No status")}</p><button className="cam-secondary" disabled={locked} onClick={()=>void servo("probe",1)}>{t("Lower probe")}</button><button className="primary full" disabled={locked} onClick={()=>void servo("probe",0)}>{t("Raise / stow probe")}</button></div></div>
+    {waiting&&<div className="cam-notice" role="status">{t("Waiting for Sensor UNO acknowledgment…")}</div>}{notice&&<div className="cam-notice" role="status">{t(notice)}</div>}
+    <p className="cam-help">{t("Stop and disarm the robot before moving servos. Angles are commands, not measured positions. Calibrate the soil sensor and probe travel before use; verify stow physically.")}</p>
   </section>;
 }

@@ -1,0 +1,1450 @@
+{
+  "Overview": [
+    "आढावा",
+    "अवलोकन"
+  ],
+  "Agriculture chatbot": [
+    "कृषी चॅटबॉट",
+    "कृषि चैटबॉट"
+  ],
+  "ESP32-CAM monitor": [
+    "ESP32-CAM निरीक्षण",
+    "ESP32-CAM निगरानी"
+  ],
+  "Robot controls": [
+    "रोबोट नियंत्रण",
+    "रोबोट नियंत्रण"
+  ],
+  "AI Verification": [
+    "AI पडताळणी",
+    "AI सत्यापन"
+  ],
+  "Verification history": [
+    "पडताळणी इतिहास",
+    "सत्यापन इतिहास"
+  ],
+  "AI ASSISTANCE & FACT VERIFICATION": [
+    "AI सहाय्य आणि तथ्य पडताळणी",
+    "AI सहायता और तथ्य सत्यापन"
+  ],
+  "AGRICULTURE & FACT VERIFICATION": [
+    "कृषी आणि तथ्य पडताळणी",
+    "कृषि और तथ्य सत्यापन"
+  ],
+  "Trust, verified. Not assumed.": [
+    "विश्वास, पडताळणीसह.",
+    "विश्वास, सत्यापन के साथ।"
+  ],
+  "Get agriculture guidance, detect AI hallucinations and trace evidence in one workspace.": [
+    "शेतीचे मार्गदर्शन, AI मधील चुकीची माहिती आणि तिची पुराव्यांसह पडताळणी एकाच ठिकाणी करा.",
+    "खेती का मार्गदर्शन, AI की गलत जानकारी और प्रमाणों की जाँच एक ही जगह करें।"
+  ],
+  "Claim-level analysis": [
+    "दाव्यांचे विश्लेषण",
+    "दावों का विश्लेषण"
+  ],
+  "Evidence-backed results": [
+    "पुराव्यावर आधारित निष्कर्ष",
+    "प्रमाण आधारित परिणाम"
+  ],
+  "Transparent trust scores": [
+    "पारदर्शक विश्वास गुण",
+    "पारदर्शी विश्वास स्कोर"
+  ],
+  "SECURE WORKSPACE": [
+    "सुरक्षित कार्यक्षेत्र",
+    "सुरक्षित कार्यक्षेत्र"
+  ],
+  "Welcome back": [
+    "पुन्हा स्वागत आहे",
+    "फिर से स्वागत है"
+  ],
+  "Create your account": [
+    "तुमचे खाते तयार करा",
+    "अपना खाता बनाएँ"
+  ],
+  "Sign in to continue to your verification workspace.": [
+    "तुमच्या कार्यक्षेत्रात जाण्यासाठी लॉगिन करा.",
+    "अपने कार्यक्षेत्र में जाने के लिए लॉगिन करें।"
+  ],
+  "Set up your TrustGuard workspace in seconds.": [
+    "तुमचे TrustGuard कार्यक्षेत्र तयार करा.",
+    "अपना TrustGuard कार्यक्षेत्र बनाएँ।"
+  ],
+  "Username": [
+    "वापरकर्त्याचे नाव",
+    "उपयोगकर्ता नाम"
+  ],
+  "Your username": [
+    "तुमचे नाव",
+    "आपका नाम"
+  ],
+  "Email address": [
+    "ईमेल पत्ता",
+    "ईमेल पता"
+  ],
+  "Password": [
+    "पासवर्ड",
+    "पासवर्ड"
+  ],
+  "At least 8 characters": [
+    "किमान ८ अक्षरे",
+    "कम से कम 8 अक्षर"
+  ],
+  "Confirm password": [
+    "पासवर्ड निश्चित करा",
+    "पासवर्ड की पुष्टि करें"
+  ],
+  "Repeat password": [
+    "पासवर्ड पुन्हा लिहा",
+    "पासवर्ड दोबारा लिखें"
+  ],
+  "Please wait...": [
+    "कृपया थांबा...",
+    "कृपया प्रतीक्षा करें..."
+  ],
+  "Sign in securely": [
+    "सुरक्षित लॉगिन",
+    "सुरक्षित लॉगिन"
+  ],
+  "Create account": [
+    "खाते तयार करा",
+    "खाता बनाएँ"
+  ],
+  "New to TrustGuard?": [
+    "TrustGuard वर नवीन आहात?",
+    "TrustGuard पर नए हैं?"
+  ],
+  "Already have an account?": [
+    "आधीच खाते आहे का?",
+    "पहले से खाता है?"
+  ],
+  "Sign in": [
+    "लॉगिन",
+    "लॉगिन"
+  ],
+  "Protected by Supabase authentication": [
+    "Supabase प्रमाणीकरणाद्वारे सुरक्षित",
+    "Supabase प्रमाणीकरण द्वारा सुरक्षित"
+  ],
+  "WORKSPACE": [
+    "कार्यक्षेत्र",
+    "कार्यक्षेत्र"
+  ],
+  "Workspace": [
+    "कार्यक्षेत्र",
+    "कार्यक्षेत्र"
+  ],
+  "AI engine status": [
+    "AI यंत्रणेची स्थिती",
+    "AI इंजन की स्थिति"
+  ],
+  "Configured modules": [
+    "कॉन्फिगर केलेले मॉड्यूल",
+    "कॉन्फ़िगर किए गए मॉड्यूल"
+  ],
+  "Sign out": [
+    "लॉगआउट",
+    "लॉगआउट"
+  ],
+  "AUTHENTICATED WORKSPACE": [
+    "प्रमाणित कार्यक्षेत्र",
+    "प्रमाणित कार्यक्षेत्र"
+  ],
+  "Help": [
+    "मदत",
+    "सहायता"
+  ],
+  "Good to see you, ": [
+    "स्वागत आहे, ",
+    "स्वागत है, "
+  ],
+  "Agriculture AI": [
+    "कृषी AI",
+    "कृषि AI"
+  ],
+  "ESP32-CAM plant monitor": [
+    "ESP32-CAM पीक निरीक्षण",
+    "ESP32-CAM पौधों की निगरानी"
+  ],
+  "Agriculture robot": [
+    "कृषी रोबोट",
+    "कृषि रोबोट"
+  ],
+  "AI verification": [
+    "AI पडताळणी",
+    "AI सत्यापन"
+  ],
+  "Your verification history": [
+    "तुमचा पडताळणी इतिहास",
+    "आपका सत्यापन इतिहास"
+  ],
+  "Monitor your verification activity and evaluate the reliability of AI-generated content.": [
+    "तुमच्या पडताळणीचा आढावा घ्या आणि AI माहितीची विश्वासार्हता तपासा.",
+    "अपने सत्यापन का अवलोकन करें और AI जानकारी की विश्वसनीयता जाँचें।"
+  ],
+  "Ask farming questions and explore current agricultural data.": [
+    "शेतीचे प्रश्न विचारा आणि अद्ययावत कृषी माहिती पहा.",
+    "खेती के प्रश्न पूछें और ताज़ा कृषि जानकारी देखें।"
+  ],
+  "Watch your plant camera and automatically analyse snapshots for possible disease.": [
+    "पिकाचा कॅमेरा पहा आणि संभाव्य रोगांसाठी फोटोचे स्वयंचलित विश्लेषण करा.",
+    "पौधों का कैमरा देखें और संभावित रोगों के लिए फ़ोटो का स्वचालित विश्लेषण करें।"
+  ],
+  "Drive your robot on the local network and monitor the crop camera.": [
+    "स्थानिक नेटवर्कवर रोबोट चालवा आणि पिकाचे निरीक्षण करा.",
+    "स्थानीय नेटवर्क पर रोबोट चलाएँ और फसल की निगरानी करें।"
+  ],
+  "Analyse factual claims against evidence with your existing TrustGuard AI engine.": [
+    "TrustGuard AI वापरून दाव्यांची पुराव्यांसह तपासणी करा.",
+    "TrustGuard AI से दावों की प्रमाणों के साथ जाँच करें।"
+  ],
+  "Review previous verification reports saved securely to Supabase.": [
+    "Supabase मध्ये सुरक्षित साठवलेले मागील रिपोर्ट पहा.",
+    "Supabase में सुरक्षित पिछले रिपोर्ट देखें।"
+  ],
+  "Open agriculture chat": [
+    "कृषी चॅट उघडा",
+    "कृषि चैट खोलें"
+  ],
+  "New verification": [
+    "नवीन पडताळणी",
+    "नया सत्यापन"
+  ],
+  "TOTAL VERIFICATIONS": [
+    "एकूण पडताळण्या",
+    "कुल सत्यापन"
+  ],
+  "Saved reports": [
+    "साठवलेले रिपोर्ट",
+    "सहेजे गए रिपोर्ट"
+  ],
+  "AVERAGE TRUST SCORE": [
+    "सरासरी विश्वास गुण",
+    "औसत विश्वास स्कोर"
+  ],
+  "Across saved reports": [
+    "साठवलेल्या रिपोर्टनुसार",
+    "सहेजे गए रिपोर्ट के अनुसार"
+  ],
+  "VERIFIED REPORTS": [
+    "पडताळलेले रिपोर्ट",
+    "सत्यापित रिपोर्ट"
+  ],
+  "High trust level": [
+    "उच्च विश्वास पातळी",
+    "उच्च विश्वास स्तर"
+  ],
+  "EVIDENCE SOURCES": [
+    "पुराव्याचे स्रोत",
+    "प्रमाण के स्रोत"
+  ],
+  "Web + PDF": [
+    "वेब + PDF",
+    "वेब + PDF"
+  ],
+  "Multi-source retrieval": [
+    "अनेक स्रोत वापरून शोध",
+    "अनेक स्रोतों से खोज"
+  ],
+  "Recent verifications": [
+    "अलीकडील पडताळण्या",
+    "हाल के सत्यापन"
+  ],
+  "View all": [
+    "सर्व पहा",
+    "सभी देखें"
+  ],
+  "No reports yet": [
+    "अजून रिपोर्ट नाहीत",
+    "अभी कोई रिपोर्ट नहीं"
+  ],
+  "Your completed verifications will appear here.": [
+    "पूर्ण झालेले रिपोर्ट येथे दिसतील.",
+    "पूर्ण हुए रिपोर्ट यहाँ दिखेंगे।"
+  ],
+  "NEW ANALYSIS": [
+    "नवीन विश्लेषण",
+    "नया विश्लेषण"
+  ],
+  "Verification workspace": [
+    "पडताळणी कार्यक्षेत्र",
+    "सत्यापन कार्यक्षेत्र"
+  ],
+  "LIVE ENGINE": [
+    "सक्रिय यंत्रणा",
+    "सक्रिय इंजन"
+  ],
+  "What would you like to verify?": [
+    "तुम्हाला कशाची पडताळणी करायची आहे?",
+    "आप क्या सत्यापित करना चाहते हैं?"
+  ],
+  "Enter a factual question, e.g. When did India become independent?": [
+    "तथ्यात्मक प्रश्न लिहा, उदा. भारत स्वतंत्र कधी झाला?",
+    "तथ्यात्मक प्रश्न लिखें, जैसे भारत कब स्वतंत्र हुआ?"
+  ],
+  "AI-generated answer": [
+    "AI ने तयार केलेले उत्तर",
+    "AI द्वारा बनाया गया उत्तर"
+  ],
+  "OPTIONAL — GENERATED IF EMPTY": [
+    "ऐच्छिक — रिकामे असल्यास तयार केले जाईल",
+    "वैकल्पिक — खाली होने पर बनाया जाएगा"
+  ],
+  "Paste an AI-generated answer here, or leave empty to generate one with Gemini.": [
+    "AI चे उत्तर पेस्ट करा किंवा Gemini साठी रिकामे सोडा.",
+    "AI का उत्तर पेस्ट करें या Gemini के लिए खाली छोड़ें।"
+  ],
+  "PDF evidence documents": [
+    "PDF पुरावे",
+    "PDF प्रमाण दस्तावेज़"
+  ],
+  "OPTIONAL · UP TO 15 MB EACH": [
+    "ऐच्छिक · प्रत्येकी 15 MB पर्यंत",
+    "वैकल्पिक · प्रत्येक 15 MB तक"
+  ],
+  "PDF file(s) selected": [
+    "PDF फाइल निवडल्या",
+    "PDF फ़ाइलें चुनी गईं"
+  ],
+  "Upload PDFs to verify claims against your own documents using FAISS + BM25.": [
+    "FAISS + BM25 वापरून तुमच्या PDF मधील पुरावे तपासा.",
+    "FAISS + BM25 से अपने PDF प्रमाणों की जाँच करें।"
+  ],
+  "Web evidence retrieval": [
+    "वेब पुरावा शोध",
+    "वेब प्रमाण खोज"
+  ],
+  "Search relevant sources with Tavily": [
+    "Tavily वापरून संबंधित स्रोत शोधा",
+    "Tavily से संबंधित स्रोत खोजें"
+  ],
+  "Natural language inference": [
+    "नैसर्गिक भाषा निष्कर्ष",
+    "प्राकृतिक भाषा निष्कर्ष"
+  ],
+  "Run entailment and contradiction analysis (slower)": [
+    "समर्थन व विरोधाभास तपासा (अधिक वेळ लागेल)",
+    "समर्थन व विरोधाभास की जाँच (अधिक समय)"
+  ],
+  "Compare 3 AI models": [
+    "३ AI मॉडेलची तुलना",
+    "3 AI मॉडल की तुलना"
+  ],
+  "Run Gemini, Llama and OpenAI GPT side by side": [
+    "Gemini, Llama आणि OpenAI GPT तुलना करा",
+    "Gemini, Llama और OpenAI GPT की तुलना करें"
+  ],
+  "Analysing claims and evidence...": [
+    "दावे आणि पुरावे तपासत आहे...",
+    "दावों और प्रमाणों की जाँच जारी..."
+  ],
+  "Run AI verification": [
+    "AI पडताळणी सुरू करा",
+    "AI सत्यापन शुरू करें"
+  ],
+  "Reports are saved to your authenticated Supabase account.": [
+    "रिपोर्ट तुमच्या प्रमाणित Supabase खात्यात साठवले जातात.",
+    "रिपोर्ट आपके प्रमाणित Supabase खाते में सहेजे जाते हैं।"
+  ],
+  "VERIFICATION PIPELINE": [
+    "पडताळणी प्रक्रिया",
+    "सत्यापन प्रक्रिया"
+  ],
+  "How TrustGuard works": [
+    "TrustGuard कसे काम करते",
+    "TrustGuard कैसे काम करता है"
+  ],
+  "AI response": [
+    "AI उत्तर",
+    "AI उत्तर"
+  ],
+  "Gemini generates a factual response": [
+    "Gemini तथ्यात्मक उत्तर तयार करते",
+    "Gemini तथ्यात्मक उत्तर बनाता है"
+  ],
+  "Claim extraction": [
+    "दावे वेगळे करणे",
+    "दावों की पहचान"
+  ],
+  "Break the response into verifiable statements": [
+    "उत्तराचे पडताळता येणारे दावे वेगळे करा",
+    "उत्तर को सत्यापित किए जा सकने वाले दावों में बाँटें"
+  ],
+  "Evidence retrieval": [
+    "पुरावे शोधणे",
+    "प्रमाण खोजना"
+  ],
+  "Find supporting or contradicting sources": [
+    "समर्थन किंवा विरोध करणारे स्रोत शोधा",
+    "समर्थन या विरोध करने वाले स्रोत खोजें"
+  ],
+  "NLI + verification": [
+    "NLI + पडताळणी",
+    "NLI + सत्यापन"
+  ],
+  "Evaluate claim and evidence relationships": [
+    "दावे आणि पुराव्याचा संबंध तपासा",
+    "दावों और प्रमाणों का संबंध जाँचें"
+  ],
+  "Trust score": [
+    "विश्वास गुण",
+    "विश्वास स्कोर"
+  ],
+  "Calculate a transparent confidence score": [
+    "पारदर्शक विश्वास गुण मोजा",
+    "पारदर्शी विश्वास स्कोर निकालें"
+  ],
+  "ANALYSIS COMPLETE · REPORT #": [
+    "विश्लेषण पूर्ण · रिपोर्ट #",
+    "विश्लेषण पूर्ण · रिपोर्ट #"
+  ],
+  "Verification results": [
+    "पडताळणी निष्कर्ष",
+    "सत्यापन परिणाम"
+  ],
+  "TRUST SCORE": [
+    "विश्वास गुण",
+    "विश्वास स्कोर"
+  ],
+  "Verified": [
+    "पडताळलेले",
+    "सत्यापित"
+  ],
+  "Partially Verified": [
+    "अंशतः पडताळलेले",
+    "आंशिक सत्यापित"
+  ],
+  "Partial": [
+    "अंशतः",
+    "आंशिक"
+  ],
+  "Incorrect": [
+    "चुकीचे",
+    "गलत"
+  ],
+  "Unsupported": [
+    "पुरावा नाही",
+    "प्रमाण नहीं"
+  ],
+  "MULTI-MODEL ANALYSIS": [
+    "अनेक मॉडेलचे विश्लेषण",
+    "अनेक मॉडलों का विश्लेषण"
+  ],
+  "Three AI perspectives": [
+    "तीन AI दृष्टिकोन",
+    "तीन AI दृष्टिकोण"
+  ],
+  "Compare model-generated answers. Provider availability depends on your API keys and quotas.": [
+    "मॉडेलच्या उत्तरांची तुलना करा. उपलब्धता API key आणि कोट्यावर अवलंबून आहे.",
+    "मॉडल के उत्तरों की तुलना करें। उपलब्धता API key और कोटा पर निर्भर है।"
+  ],
+  "Available": [
+    "उपलब्ध",
+    "उपलब्ध"
+  ],
+  "Unavailable": [
+    "अनुपलब्ध",
+    "अनुपलब्ध"
+  ],
+  "Configure this provider API key in the server .env file.": [
+    "सर्व्हरच्या .env फाइलमध्ये API key सेट करा.",
+    "सर्वर की .env फ़ाइल में API key सेट करें।"
+  ],
+  "Claim-by-claim analysis": [
+    "प्रत्येक दाव्याचे विश्लेषण",
+    "हर दावे का विश्लेषण"
+  ],
+  "Claim": [
+    "दावा",
+    "दावा"
+  ],
+  "Confidence": [
+    "विश्वास पातळी",
+    "विश्वास स्तर"
+  ],
+  "Evidence source": [
+    "पुराव्याचा स्रोत",
+    "प्रमाण स्रोत"
+  ],
+  "ARCHIVE": [
+    "संग्रह",
+    "संग्रह"
+  ],
+  "All verification reports": [
+    "सर्व पडताळणी रिपोर्ट",
+    "सभी सत्यापन रिपोर्ट"
+  ],
+  "Search reports...": [
+    "रिपोर्ट शोधा...",
+    "रिपोर्ट खोजें..."
+  ],
+  "No matching reports": [
+    "जुळणारे रिपोर्ट नाहीत",
+    "मेल खाते रिपोर्ट नहीं"
+  ],
+  "Try another search or run a new verification.": [
+    "दुसरा शोध घ्या किंवा नवीन पडताळणी करा.",
+    "दूसरी खोज करें या नया सत्यापन करें।"
+  ],
+  "Verification report": [
+    "पडताळणी रिपोर्ट",
+    "सत्यापन रिपोर्ट"
+  ],
+  "Web evidence": [
+    "वेब पुरावा",
+    "वेब प्रमाण"
+  ],
+  "Saved report": [
+    "साठवलेला रिपोर्ट",
+    "सहेजा गया रिपोर्ट"
+  ],
+  "Unable to authenticate. Check your details and try again.": [
+    "लॉगिन झाले नाही. तपशील तपासून पुन्हा प्रयत्न करा.",
+    "लॉगिन नहीं हुआ। विवरण जाँचकर फिर प्रयास करें।"
+  ],
+  "Verification failed. Check API configuration.": [
+    "पडताळणी अयशस्वी. API सेटिंग तपासा.",
+    "सत्यापन असफल। API सेटिंग जाँचें।"
+  ],
+  "Language": [
+    "भाषा",
+    "भाषा"
+  ],
+  "Tools for your farm": [
+    "तुमच्या शेतीसाठी साधने",
+    "आपकी खेती के लिए उपकरण"
+  ],
+  "Data retrieved": [
+    "माहिती मिळाली",
+    "जानकारी मिली"
+  ],
+  "No records": [
+    "नोंदी नाहीत",
+    "रिकॉर्ड नहीं"
+  ],
+  "Needs details": [
+    "तपशील आवश्यक",
+    "विवरण आवश्यक"
+  ],
+  "About this data source": [
+    "या माहिती स्रोताबद्दल",
+    "इस डेटा स्रोत के बारे में"
+  ],
+  "Weather & soil moisture": [
+    "हवामान आणि मातीतील ओलावा",
+    "मौसम और मिट्टी की नमी"
+  ],
+  "5-day forecast · Open-Meteo": [
+    "५ दिवसांचा अंदाज · Open-Meteo",
+    "5 दिन का पूर्वानुमान · Open-Meteo"
+  ],
+  "Historical climate": [
+    "मागील हवामान",
+    "पिछला मौसम"
+  ],
+  "Rain & solar data · NASA POWER": [
+    "पाऊस व सौर माहिती · NASA POWER",
+    "बारिश व सौर डेटा · NASA POWER"
+  ],
+  "Mandi market prices": [
+    "बाजार समितीचे भाव",
+    "मंडी के भाव"
+  ],
+  "Government reports · AGMARKNET": [
+    "सरकारी रिपोर्ट · AGMARKNET",
+    "सरकारी रिपोर्ट · AGMARKNET"
+  ],
+  "Crop health": [
+    "पिकांचे आरोग्य",
+    "फसल का स्वास्थ्य"
+  ],
+  "How do I identify nutrient deficiency and common diseases in my tomato crop?": [
+    "टोमॅटो पिकातील पोषक घटकांची कमतरता आणि सामान्य रोग कसे ओळखू?",
+    "टमाटर की फसल में पोषक तत्वों की कमी और सामान्य रोग कैसे पहचानूँ?"
+  ],
+  "Weather & irrigation": [
+    "हवामान आणि सिंचन",
+    "मौसम और सिंचाई"
+  ],
+  "Based on the weather forecast and soil moisture, what should I consider before irrigating?": [
+    "हवामान अंदाज आणि मातीतील ओलाव्यानुसार सिंचनापूर्वी काय पाहावे?",
+    "मौसम के पूर्वानुमान और मिट्टी की नमी के आधार पर सिंचाई से पहले क्या ध्यान रखें?"
+  ],
+  "Market prices": [
+    "बाजारभाव",
+    "मंडी भाव"
+  ],
+  "Show the available mandi prices for my crop, including the dates and markets.": [
+    "माझ्या पिकाचे उपलब्ध बाजारभाव, तारीख आणि बाजार दाखवा.",
+    "मेरी फसल के उपलब्ध मंडी भाव, तारीख और बाजार दिखाएँ।"
+  ],
+  "Climate conditions": [
+    "हवामान परिस्थिती",
+    "मौसम की स्थिति"
+  ],
+  "Explain the recent rainfall and temperature conditions for my farm location.": [
+    "माझ्या शेतीच्या ठिकाणचे अलीकडील पाऊस आणि तापमान समजावून सांगा.",
+    "मेरे खेत की जगह पर हाल की बारिश और तापमान समझाएँ।"
+  ],
+  "Field assistant": [
+    "शेती सहाय्यक",
+    "खेती सहायक"
+  ],
+  "Crop advice, agricultural data and photo insights": [
+    "पीक सल्ला, कृषी माहिती आणि फोटो विश्लेषण",
+    "फसल सलाह, कृषि डेटा और फ़ोटो विश्लेषण"
+  ],
+  "Clear chat": [
+    "चॅट मिटवा",
+    "चैट मिटाएँ"
+  ],
+  "Clear this chat history?": [
+    "हा चॅट इतिहास मिटवायचा?",
+    "यह चैट इतिहास मिटाएँ?"
+  ],
+  "How can I help your farm?": [
+    "तुमच्या शेतीसाठी मी कशी मदत करू?",
+    "आपकी खेती में मैं कैसे मदद करूँ?"
+  ],
+  "Ask in Marathi, Hindi or English. Add field details and connect data sources for more relevant answers.": [
+    "मराठी, हिंदी किंवा इंग्रजीत प्रश्न विचारा. अचूक संदर्भासाठी शेताची माहिती आणि डेटा स्रोत जोडा.",
+    "मराठी, हिंदी या अंग्रेज़ी में पूछें। बेहतर संदर्भ के लिए खेत का विवरण और डेटा स्रोत जोड़ें।"
+  ],
+  "Provider unavailable": [
+    "AI सेवा अनुपलब्ध",
+    "AI सेवा अनुपलब्ध"
+  ],
+  "Unavailable providers:": [
+    "अनुपलब्ध सेवा:",
+    "अनुपलब्ध सेवाएँ:"
+  ],
+  "Verify this answer": [
+    "हे उत्तर पडताळा",
+    "यह उत्तर सत्यापित करें"
+  ],
+  "Gathering information…": [
+    "माहिती गोळा करत आहे…",
+    "जानकारी जुटा रहा है…"
+  ],
+  "Incomplete request. Ask again.": [
+    "विनंती अपूर्ण आहे. पुन्हा विचारा.",
+    "अनुरोध अधूरा है। फिर पूछें।"
+  ],
+  "Selected plant": [
+    "निवडलेले पीक",
+    "चुना हुआ पौधा"
+  ],
+  "Remove attachment": [
+    "जोडलेला फोटो काढा",
+    "जोड़ी गई फ़ोटो हटाएँ"
+  ],
+  "Agriculture question": [
+    "शेतीचा प्रश्न",
+    "खेती का प्रश्न"
+  ],
+  "Ask a question about your farm…": [
+    "तुमच्या शेतीबद्दल प्रश्न विचारा…",
+    "अपनी खेती के बारे में पूछें…"
+  ],
+  "Reading photo…": [
+    "फोटो वाचत आहे…",
+    "फ़ोटो पढ़ रहा है…"
+  ],
+  "Plant photo": [
+    "पिकाचा फोटो",
+    "पौधे की फ़ोटो"
+  ],
+  "Thinking…": [
+    "विचार करत आहे…",
+    "सोच रहा है…"
+  ],
+  "Send": [
+    "पाठवा",
+    "भेजें"
+  ],
+  "AI guidance may be inaccurate. Check locally before treating crops or applying chemicals. Verify factual claims separately.": [
+    "AI सल्ला चुकीचा असू शकतो. पीक उपचार किंवा रसायने वापरण्यापूर्वी स्थानिक तज्ज्ञांचा सल्ला घ्या. दावे स्वतंत्रपणे पडताळा.",
+    "AI सलाह गलत हो सकती है। फसल उपचार या रसायन प्रयोग से पहले स्थानीय विशेषज्ञ से सलाह लें। दावे अलग से जाँचें।"
+  ],
+  "Farm context": [
+    "शेताची माहिती",
+    "खेत का विवरण"
+  ],
+  "Optional details for general advice; required for selected data.": [
+    "सामान्य सल्ल्यासाठी ऐच्छिक; निवडलेल्या डेटासाठी आवश्यक.",
+    "सामान्य सलाह के लिए वैकल्पिक; चुने गए डेटा के लिए आवश्यक।"
+  ],
+  "City or town (India)": [
+    "शहर किंवा गाव (भारत)",
+    "शहर या गाँव (भारत)"
+  ],
+  "State": [
+    "राज्य",
+    "राज्य"
+  ],
+  "District": [
+    "जिल्हा",
+    "जिला"
+  ],
+  "Crop / commodity (English)": [
+    "पीक / शेतमाल (इंग्रजी)",
+    "फसल / उपज (अंग्रेज़ी)"
+  ],
+  "Data sources": [
+    "माहिती स्रोत",
+    "डेटा स्रोत"
+  ],
+  "Select the relevant live data before sending a question.": [
+    "प्रश्न पाठवण्यापूर्वी संबंधित डेटा निवडा.",
+    "प्रश्न भेजने से पहले संबंधित डेटा चुनें।"
+  ],
+  "Model & language": [
+    "मॉडेल आणि भाषा",
+    "मॉडल और भाषा"
+  ],
+  "AI model": [
+    "AI मॉडेल",
+    "AI मॉडल"
+  ],
+  "Auto": [
+    "स्वयंचलित",
+    "स्वचालित"
+  ],
+  "Photos use Gemini.": [
+    "फोटोसाठी Gemini वापरले जाते.",
+    "फ़ोटो के लिए Gemini का उपयोग होता है।"
+  ],
+  "Auto tries Gemini, Llama and GPT in order if a provider fails.": [
+    "Auto मध्ये सेवा अयशस्वी झाल्यास Gemini, Llama व GPT क्रमाने वापरले जातात.",
+    "Auto में सेवा असफल होने पर Gemini, Llama और GPT क्रम से आज़माए जाते हैं।"
+  ],
+  "Answer language": [
+    "उत्तराची भाषा",
+    "उत्तर की भाषा"
+  ],
+  "Chat history stays in this browser tab. Plant photos are sent to Gemini only for analysis and are not saved in chat history.": [
+    "चॅट इतिहास याच टॅबमध्ये राहतो. पिकाचे फोटो फक्त विश्लेषणासाठी Gemini ला पाठवले जातात; इतिहासात साठवले जात नाहीत.",
+    "चैट इतिहास इसी टैब में रहता है। पौधों की फ़ोटो सिर्फ विश्लेषण के लिए Gemini को भेजी जाती हैं; इतिहास में सहेजी नहीं जातीं।"
+  ],
+  "Enter your farm city or town to request forecast or climate data.": [
+    "हवामान माहितीसाठी शेताचे गाव किंवा शहर लिहा.",
+    "मौसम डेटा के लिए खेत का गाँव या शहर लिखें।"
+  ],
+  "Enter the state and commodity in English for mandi data.": [
+    "बाजारभावासाठी राज्य आणि शेतमाल इंग्रजीत लिहा.",
+    "मंडी भाव के लिए राज्य और उपज अंग्रेज़ी में लिखें।"
+  ],
+  "Chat request failed. Check the API server and try again.": [
+    "चॅट विनंती अयशस्वी. API सर्व्हर तपासून पुन्हा प्रयत्न करा.",
+    "चैट अनुरोध असफल। API सर्वर जाँचकर फिर प्रयास करें।"
+  ],
+  "Choose a JPG, PNG or WebP image up to 4 MB.": [
+    "४ MB पर्यंत JPG, PNG किंवा WebP फोटो निवडा.",
+    "4 MB तक की JPG, PNG या WebP फ़ोटो चुनें।"
+  ],
+  "Could not read the image. Try again.": [
+    "फोटो वाचता आला नाही. पुन्हा प्रयत्न करा.",
+    "फ़ोटो पढ़ नहीं सके। फिर प्रयास करें।"
+  ],
+  "Examine this plant photo. What possible problems do you see, and what should I check next?": [
+    "या पिकाचा फोटो तपासा. कोणत्या संभाव्य समस्या दिसतात आणि पुढे काय तपासावे?",
+    "इस पौधे की फ़ोटो जाँचें। क्या संभावित समस्याएँ दिखती हैं, और आगे क्या जाँचूँ?"
+  ],
+  "Live ESP32-CAM": [
+    "थेट ESP32-CAM",
+    "लाइव ESP32-CAM"
+  ],
+  "Camera IP: ": [
+    "कॅमेरा IP: ",
+    "कैमरा IP: "
+  ],
+  "Local Wi-Fi camera": [
+    "स्थानिक Wi-Fi कॅमेरा",
+    "स्थानीय Wi-Fi कैमरा"
+  ],
+  "Refresh": [
+    "रिफ्रेश करा",
+    "रीफ़्रेश करें"
+  ],
+  "Live ESP32-CAM plant view": [
+    "ESP32-CAM मधील पिकाचे थेट दृश्य",
+    "ESP32-CAM से पौधों का लाइव दृश्य"
+  ],
+  "Live stream unavailable": [
+    "थेट दृश्य अनुपलब्ध",
+    "लाइव स्ट्रीम अनुपलब्ध"
+  ],
+  "Live camera preview": [
+    "कॅमेराचे थेट दृश्य",
+    "कैमरे का लाइव दृश्य"
+  ],
+  "Check the Wi-Fi, camera power and IP.": [
+    "Wi-Fi, कॅमेराचा वीजपुरवठा आणि IP तपासा.",
+    "Wi-Fi, कैमरे की बिजली और IP जाँचें।"
+  ],
+  "Press Start live view to connect.": [
+    "कनेक्ट करण्यासाठी थेट दृश्य सुरू करा.",
+    "कनेक्ट करने के लिए लाइव दृश्य शुरू करें।"
+  ],
+  "Configure ESP32_CAM_IP in the backend .env file.": [
+    "Backend च्या .env फाइलमध्ये ESP32_CAM_IP सेट करा.",
+    "Backend की .env फ़ाइल में ESP32_CAM_IP सेट करें।"
+  ],
+  "Live": [
+    "थेट",
+    "लाइव"
+  ],
+  "Connecting": [
+    "जोडत आहे",
+    "कनेक्ट हो रहा है"
+  ],
+  "Offline": [
+    "ऑफलाइन",
+    "ऑफ़लाइन"
+  ],
+  "Paused": [
+    "थांबवले",
+    "रुका हुआ"
+  ],
+  "Pause live view": [
+    "थेट दृश्य थांबवा",
+    "लाइव दृश्य रोकें"
+  ],
+  "Start live view": [
+    "थेट दृश्य सुरू करा",
+    "लाइव दृश्य शुरू करें"
+  ],
+  "Open camera page": [
+    "कॅमेरा पेज उघडा",
+    "कैमरा पेज खोलें"
+  ],
+  "Keep the camera and laptop on the same trusted 2.4 GHz Wi-Fi. If capturing while streaming fails, pause the stream and retry.": [
+    "कॅमेरा व लॅपटॉप एकाच विश्वासार्ह 2.4 GHz Wi-Fi वर ठेवा. स्ट्रीम सुरू असताना फोटो मिळत नसल्यास स्ट्रीम थांबवून पुन्हा प्रयत्न करा.",
+    "कैमरा और लैपटॉप एक ही विश्वसनीय 2.4 GHz Wi-Fi पर रखें। स्ट्रीम के दौरान फ़ोटो न मिले तो स्ट्रीम रोककर फिर प्रयास करें।"
+  ],
+  "Plant disease monitoring": [
+    "पीक रोग निरीक्षण",
+    "फसल रोग निगरानी"
+  ],
+  "One photo per scan, analysed with Gemini Vision.": [
+    "प्रत्येक स्कॅनमधील एक फोटो Gemini Vision तपासते.",
+    "प्रत्येक स्कैन की एक फ़ोटो Gemini Vision जाँचता है।"
+  ],
+  "Auto scan on": [
+    "स्वयंचलित स्कॅन सुरू",
+    "स्वचालित स्कैन चालू"
+  ],
+  "Manual mode": [
+    "मॅन्युअल मोड",
+    "मैनुअल मोड"
+  ],
+  "Crop (optional)": [
+    "पीक (ऐच्छिक)",
+    "फसल (वैकल्पिक)"
+  ],
+  "e.g. Tomato": [
+    "उदा. टोमॅटो",
+    "जैसे टमाटर"
+  ],
+  "Result language": [
+    "निष्कर्षाची भाषा",
+    "परिणाम की भाषा"
+  ],
+  "Capturing & analysing…": [
+    "फोटो घेत आहे व तपासत आहे…",
+    "फ़ोटो लेकर जाँच हो रही है…"
+  ],
+  "Capture & analyse now": [
+    "आता फोटो घेऊन विश्लेषण करा",
+    "अभी फ़ोटो लेकर विश्लेषण करें"
+  ],
+  "Automatic analysis": [
+    "स्वयंचलित विश्लेषण",
+    "स्वचालित विश्लेषण"
+  ],
+  "Start auto-scan to capture and analyse a new photo repeatedly.": [
+    "नियमित नवीन फोटो व विश्लेषणासाठी ऑटो स्कॅन सुरू करा.",
+    "बार-बार नई फ़ोटो और विश्लेषण के लिए ऑटो स्कैन शुरू करें।"
+  ],
+  "Wait after each scan": [
+    "स्कॅननंतर प्रतीक्षा",
+    "हर स्कैन के बाद प्रतीक्षा"
+  ],
+  "30 seconds": [
+    "३० सेकंद",
+    "30 सेकंड"
+  ],
+  "1 minute": [
+    "१ मिनिट",
+    "1 मिनट"
+  ],
+  "2 minutes": [
+    "२ मिनिटे",
+    "2 मिनट"
+  ],
+  "5 minutes": [
+    "५ मिनिटे",
+    "5 मिनट"
+  ],
+  "Stop auto scan": [
+    "ऑटो स्कॅन थांबवा",
+    "ऑटो स्कैन रोकें"
+  ],
+  "Start auto scan": [
+    "ऑटो स्कॅन सुरू करा",
+    "ऑटो स्कैन शुरू करें"
+  ],
+  "A scan is in progress.": [
+    "स्कॅन सुरू आहे.",
+    "स्कैन जारी है।"
+  ],
+  "Next scan runs after the selected interval.": [
+    "पुढचा स्कॅन निवडलेल्या वेळेनंतर होईल.",
+    "अगला स्कैन चुने गए अंतराल के बाद होगा।"
+  ],
+  "Automatic scanning is off.": [
+    "स्वयंचलित स्कॅन बंद आहे.",
+    "स्वचालित स्कैन बंद है।"
+  ],
+  "Each scan sends a still image to Gemini and may use API quota. Automatic scans stop when you leave this page, on errors, or when you press Stop. An already-started request may finish.": [
+    "प्रत्येक स्कॅनचा फोटो Gemini ला पाठवला जातो व API कोटा वापरला जाऊ शकतो. पेज सोडल्यावर, त्रुटी आल्यावर किंवा Stop दाबल्यावर ऑटो स्कॅन थांबतो. सुरू झालेली विनंती पूर्ण होऊ शकते.",
+    "हर स्कैन की फ़ोटो Gemini को भेजी जाती है और API कोटा उपयोग हो सकता है। पेज छोड़ने, त्रुटि आने या Stop दबाने पर ऑटो स्कैन रुकता है। शुरू हो चुका अनुरोध पूरा हो सकता है।"
+  ],
+  "Latest plant assessment": [
+    "पिकाचे नवीनतम विश्लेषण",
+    "पौधे का नवीनतम विश्लेषण"
+  ],
+  "Captured photo and AI observations appear here.": [
+    "घेतलेला फोटो व AI निरीक्षणे येथे दिसतील.",
+    "ली गई फ़ोटो और AI के अवलोकन यहाँ दिखेंगे।"
+  ],
+  "Save photo": [
+    "फोटो साठवा",
+    "फ़ोटो सहेजें"
+  ],
+  "Capturing photo and analysing plant health…": [
+    "फोटो घेऊन पिकाचे आरोग्य तपासत आहे…",
+    "फ़ोटो लेकर पौधे का स्वास्थ्य जाँचा जा रहा है…"
+  ],
+  "No scan yet": [
+    "अजून स्कॅन नाही",
+    "अभी कोई स्कैन नहीं"
+  ],
+  "Start a manual or automatic scan.": [
+    "मॅन्युअल किंवा ऑटो स्कॅन सुरू करा.",
+    "मैनुअल या ऑटो स्कैन शुरू करें।"
+  ],
+  "Captured plant image": [
+    "पिकाचा घेतलेला फोटो",
+    "पौधे की ली गई फ़ोटो"
+  ],
+  "Possible disease or cause": [
+    "संभाव्य रोग किंवा कारण",
+    "संभावित रोग या कारण"
+  ],
+  "Visible observations": [
+    "दिसणारी लक्षणे",
+    "दिखने वाले लक्षण"
+  ],
+  "Suggested next checks": [
+    "पुढील सुचवलेल्या तपासण्या",
+    "आगे सुझाई गई जाँच"
+  ],
+  "Unstructured AI response": [
+    "AI चे मूळ असंरचित उत्तर",
+    "AI का मूल असंरचित उत्तर"
+  ],
+  "Model not reported": [
+    "मॉडेलची नोंद नाही",
+    "मॉडल दर्ज नहीं"
+  ],
+  "Photo-based assessment is tentative, not a verified diagnosis. Confirm with an agricultural specialist before treatment.": [
+    "फोटोवरचे विश्लेषण प्राथमिक आहे, निश्चित निदान नाही. उपचारापूर्वी कृषी तज्ज्ञांकडून खात्री करा.",
+    "फ़ोटो आधारित विश्लेषण प्रारंभिक है, निश्चित निदान नहीं। उपचार से पहले कृषि विशेषज्ञ से पुष्टि करें।"
+  ],
+  "Recent scans": [
+    "अलीकडील स्कॅन",
+    "हाल के स्कैन"
+  ],
+  "Current page only": [
+    "फक्त सध्याचे पेज",
+    "केवल वर्तमान पेज"
+  ],
+  "Plant scan ": [
+    "पीक स्कॅन ",
+    "पौधे का स्कैन "
+  ],
+  "Possible plant health issue": [
+    "पिकाची संभाव्य आरोग्य समस्या",
+    "पौधे की संभावित स्वास्थ्य समस्या"
+  ],
+  "No obvious visible symptoms": [
+    "स्पष्ट लक्षणे दिसत नाहीत",
+    "स्पष्ट लक्षण नहीं दिखे"
+  ],
+  "Uncertain — more inspection needed": [
+    "अनिश्चित — अधिक तपासणी आवश्यक",
+    "अनिश्चित — अधिक जाँच आवश्यक"
+  ],
+  "No plant identified in frame": [
+    "फोटोत पीक ओळखले गेले नाही",
+    "फ़ोटो में पौधा नहीं पहचाना गया"
+  ],
+  "Your login session is no longer valid. Sign out and sign in again.": [
+    "लॉगिन सत्र संपले. लॉगआउट करून पुन्हा लॉगिन करा.",
+    "लॉगिन सत्र समाप्त। लॉगआउट करके फिर लॉगिन करें।"
+  ],
+  "Camera server request failed. Check the backend and Wi-Fi connection.": [
+    "कॅमेरा विनंती अयशस्वी. Backend व Wi-Fi तपासा.",
+    "कैमरा अनुरोध असफल। Backend और Wi-Fi जाँचें।"
+  ],
+  "Robot drive": [
+    "रोबोट चालवा",
+    "रोबोट चलाएँ"
+  ],
+  "Choose Manual or Automatic. Motion only starts when you explicitly enable it.": [
+    "मॅन्युअल किंवा ऑटो निवडा. तुम्ही सुरू केल्यावरच रोबोट हालचाल करेल.",
+    "मैनुअल या ऑटो चुनें। आपके स्पष्ट रूप से शुरू करने पर ही रोबोट चलेगा।"
+  ],
+  "Connected": [
+    "जोडले आहे",
+    "कनेक्टेड"
+  ],
+  "Not connected": [
+    "जोडलेले नाही",
+    "कनेक्ट नहीं"
+  ],
+  "Connecting…": [
+    "जोडत आहे…",
+    "कनेक्ट हो रहा है…"
+  ],
+  "Reconnect": [
+    "पुन्हा जोडा",
+    "फिर कनेक्ट करें"
+  ],
+  "Connect robot": [
+    "रोबोट जोडा",
+    "रोबोट कनेक्ट करें"
+  ],
+  "Drive mode": [
+    "चालवण्याचा मोड",
+    "चलाने का मोड"
+  ],
+  "Manual": [
+    "मॅन्युअल",
+    "मैनुअल"
+  ],
+  "Automatic": [
+    "स्वयंचलित",
+    "स्वचालित"
+  ],
+  "Speed limit": [
+    "वेग मर्यादा",
+    "गति सीमा"
+  ],
+  "Robot direction controls": [
+    "रोबोट दिशा नियंत्रण",
+    "रोबोट दिशा नियंत्रण"
+  ],
+  "Forward": [
+    "पुढे",
+    "आगे"
+  ],
+  "Left": [
+    "डावे",
+    "बाएँ"
+  ],
+  "Right": [
+    "उजवे",
+    "दाएँ"
+  ],
+  "Reverse": [
+    "मागे",
+    "पीछे"
+  ],
+  "STOP": [
+    "थांबा",
+    "रुकें"
+  ],
+  "Stop and disable controls": [
+    "थांबवा आणि नियंत्रण बंद करा",
+    "रोकें और नियंत्रण बंद करें"
+  ],
+  "Disable drive": [
+    "हालचाल बंद करा",
+    "चलना बंद करें"
+  ],
+  "Enable drive": [
+    "हालचाल सक्षम करा",
+    "चलना सक्षम करें"
+  ],
+  "Stopping…": [
+    "थांबत आहे…",
+    "रुक रहा है…"
+  ],
+  "Drive enabled": [
+    "हालचाल सक्षम",
+    "चलना सक्षम"
+  ],
+  "Drive disabled": [
+    "हालचाल बंद",
+    "चलना बंद"
+  ],
+  "Automatic obstacle avoidance": [
+    "स्वयंचलित अडथळा टाळणे",
+    "स्वचालित बाधा से बचाव"
+  ],
+  "The robot drives slowly, stops at an obstacle, briefly reverses, checks left and right with the servo, then turns only toward a measured clear side.": [
+    "रोबोट हळू चालतो, अडथळ्यावर थांबतो, थोडा मागे येतो, सर्व्होने डावे व उजवे तपासतो आणि मोजलेल्या मोकळ्या दिशेलाच वळतो.",
+    "रोबोट धीरे चलता है, बाधा पर रुकता है, थोड़ा पीछे जाता है, सर्वो से बाएँ और दाएँ जाँचता है और मापी गई साफ़ दिशा में ही मुड़ता है।"
+  ],
+  "Stay in sight. Leaving this page or losing the connection stops Auto. Rear and side collision detection are not provided.": [
+    "रोबोट नजरेसमोर ठेवा. पेज सोडल्यास किंवा कनेक्शन तुटल्यास ऑटो थांबतो. मागील व बाजूच्या धडकेचे सेन्सर नाहीत.",
+    "रोबोट नज़र के सामने रखें। पेज छोड़ने या कनेक्शन टूटने पर ऑटो रुकता है। पीछे और बगल की टक्कर के सेंसर नहीं हैं।"
+  ],
+  "Stop automatic": [
+    "ऑटो मोड थांबवा",
+    "ऑटो मोड रोकें"
+  ],
+  "Start automatic": [
+    "ऑटो मोड सुरू करा",
+    "ऑटो मोड शुरू करें"
+  ],
+  "Emergency stop / disable": [
+    "आपत्कालीन थांबा / बंद करा",
+    "आपातकालीन रोक / बंद करें"
+  ],
+  "Manual keyboard: W A S D or arrows. Esc stops either mode. Use only within sight of the robot. The Arduino times out movement when commands cease; a physical motor-power switch remains essential.": [
+    "मॅन्युअल कीबोर्ड: W A S D किंवा बाण. Esc ने दोन्ही मोड थांबतात. रोबोट नजरेसमोरच चालवा. कमांड थांबल्यास Arduino हालचाल थांबवतो; मोटरच्या वीजपुरवठ्याचा प्रत्यक्ष स्विच आवश्यक आहे.",
+    "मैनुअल कीबोर्ड: W A S D या तीर। Esc से दोनों मोड रुकते हैं। रोबोट को नज़र के सामने चलाएँ। कमांड बंद होने पर Arduino गति रोकता है; मोटर बिजली का भौतिक स्विच आवश्यक है।"
+  ],
+  "Robot telemetry": [
+    "रोबोटची सद्यस्थिती",
+    "रोबोट की वर्तमान स्थिति"
+  ],
+  "Readings acknowledged by the Arduino.": [
+    "Arduino ने पुष्टी केलेल्या नोंदी.",
+    "Arduino द्वारा पुष्टि की गई रीडिंग।"
+  ],
+  "Active mode": [
+    "सक्रिय मोड",
+    "सक्रिय मोड"
+  ],
+  "Auto activity": [
+    "ऑटो हालचाल",
+    "ऑटो गतिविधि"
+  ],
+  "Movement": [
+    "हालचाल",
+    "गति"
+  ],
+  "Applied PWM": [
+    "लागू PWM",
+    "लागू PWM"
+  ],
+  "Front distance": [
+    "समोरील अंतर",
+    "सामने की दूरी"
+  ],
+  "Forward guard": [
+    "समोरील संरक्षण",
+    "सामने की सुरक्षा"
+  ],
+  "Blocked / no echo": [
+    "अडथळा / प्रतिध्वनी नाही",
+    "बाधा / प्रतिध्वनि नहीं"
+  ],
+  "Clear": [
+    "मोकळे",
+    "साफ़"
+  ],
+  "Front sensor is only an aid, not a safety system. Reverse and turns have no obstacle coverage. Keep people clear of the robot.": [
+    "समोरील सेन्सर फक्त सहाय्यक आहे, सुरक्षा यंत्रणा नाही. मागे जाताना आणि वळताना अडथळा संरक्षण नाही. लोकांना रोबोटपासून दूर ठेवा.",
+    "सामने का सेंसर सिर्फ सहायक है, सुरक्षा प्रणाली नहीं। पीछे जाते और मुड़ते समय बाधा सुरक्षा नहीं है। लोगों को रोबोट से दूर रखें।"
+  ],
+  "Camera and AI analysis below use the separate ESP32-CAM. They do not issue motor commands.": [
+    "खालील कॅमेरा व AI विश्लेषण स्वतंत्र ESP32-CAM वापरतात. ते मोटर कमांड पाठवत नाहीत.",
+    "नीचे का कैमरा और AI विश्लेषण अलग ESP32-CAM उपयोग करते हैं। वे मोटर कमांड नहीं भेजते।"
+  ],
+  "Session expired. Sign in again; the Arduino stops when commands cease.": [
+    "सत्र संपले. पुन्हा लॉगिन करा; कमांड थांबल्यावर Arduino थांबतो.",
+    "सत्र समाप्त। फिर लॉगिन करें; कमांड बंद होने पर Arduino रुकता है।"
+  ],
+  "Robot connection failed. Automatic motor timeout should stop the robot; verify physically.": [
+    "रोबोट जोडता आला नाही. मोटर टाइमआउटने रोबोट थांबायला हवा; प्रत्यक्ष खात्री करा.",
+    "रोबोट कनेक्शन असफल। मोटर टाइमआउट से रोबोट रुकना चाहिए; प्रत्यक्ष पुष्टि करें।"
+  ],
+  "Automatic mode stopped or timed out. Select Start automatic again only when safe.": [
+    "ऑटो मोड थांबला किंवा वेळ संपली. सुरक्षित असल्यावरच पुन्हा सुरू करा.",
+    "ऑटो मोड रुका या समय समाप्त हुआ। सुरक्षित होने पर ही फिर शुरू करें।"
+  ],
+  "Movement was refused by the Arduino. Check the sensor and surroundings, then enable again.": [
+    "Arduino ने हालचाल नाकारली. सेन्सर आणि परिसर तपासून पुन्हा सक्षम करा.",
+    "Arduino ने गति अस्वीकार की। सेंसर और आसपास जाँचकर फिर सक्षम करें।"
+  ],
+  "manual": [
+    "मॅन्युअल",
+    "मैनुअल"
+  ],
+  "auto": [
+    "स्वयंचलित",
+    "स्वचालित"
+  ],
+  "forward": [
+    "पुढे",
+    "आगे"
+  ],
+  "backward": [
+    "मागे",
+    "पीछे"
+  ],
+  "left": [
+    "डावे",
+    "बाएँ"
+  ],
+  "right": [
+    "उजवे",
+    "दाएँ"
+  ],
+  "stop": [
+    "थांबले",
+    "रुका"
+  ],
+  "idle": [
+    "निष्क्रिय",
+    "निष्क्रिय"
+  ],
+  "checking front": [
+    "समोर तपासत आहे",
+    "सामने जाँच"
+  ],
+  "reverse pause": [
+    "मागे जाण्यापूर्वी थांबा",
+    "पीछे जाने से पहले विराम"
+  ],
+  "reversing": [
+    "मागे जात आहे",
+    "पीछे जा रहा है"
+  ],
+  "scanning left": [
+    "डावे तपासत आहे",
+    "बाएँ जाँच"
+  ],
+  "scanning right": [
+    "उजवे तपासत आहे",
+    "दाएँ जाँच"
+  ],
+  "recentering": [
+    "मध्यभागी आणत आहे",
+    "बीच में ला रहा है"
+  ],
+  "turning": [
+    "वळत आहे",
+    "मुड़ रहा है"
+  ],
+  "waiting": [
+    "प्रतीक्षा",
+    "प्रतीक्षा"
+  ],
+  "Field sensors & servos": [
+    "शेतातील सेन्सर आणि सर्व्हो",
+    "खेत के सेंसर और सर्वो"
+  ],
+  "Arduino UNO 2 · Live readings over the DevKit's second UART.": [
+    "Arduino UNO 2 · DevKit च्या दुसऱ्या UART वरून थेट नोंदी.",
+    "Arduino UNO 2 · DevKit के दूसरे UART से लाइव रीडिंग।"
+  ],
+  "Sensor UNO online": [
+    "सेन्सर UNO ऑनलाइन",
+    "सेंसर UNO ऑनलाइन"
+  ],
+  "Sensor UNO offline": [
+    "सेन्सर UNO ऑफलाइन",
+    "सेंसर UNO ऑफ़लाइन"
+  ],
+  "Refresh sensors": [
+    "सेन्सर रिफ्रेश करा",
+    "सेंसर रीफ़्रेश करें"
+  ],
+  "Possible flame detected": [
+    "संभाव्य ज्वाला आढळली",
+    "संभावित ज्वाला मिली"
+  ],
+  "Check the area safely. This hobby sensor is not a certified fire alarm.": [
+    "परिसर सुरक्षितपणे तपासा. हा सामान्य सेन्सर प्रमाणित अग्निसूचक नाही.",
+    "क्षेत्र को सुरक्षित रूप से जाँचें। यह सामान्य सेंसर प्रमाणित अग्नि अलार्म नहीं है।"
+  ],
+  "Temperature": [
+    "तापमान",
+    "तापमान"
+  ],
+  "Humidity": [
+    "आर्द्रता",
+    "आर्द्रता"
+  ],
+  "Soil moisture": [
+    "मातीतील ओलावा",
+    "मिट्टी की नमी"
+  ],
+  "Uncalibrated": [
+    "कॅलिब्रेशन झालेले नाही",
+    "कैलिब्रेशन नहीं हुआ"
+  ],
+  "No reading": [
+    "नोंद नाही",
+    "रीडिंग नहीं"
+  ],
+  "Flame sensor": [
+    "ज्वाला सेन्सर",
+    "ज्वाला सेंसर"
+  ],
+  "Detected": [
+    "आढळले",
+    "पाया गया"
+  ],
+  "Not detected": [
+    "आढळले नाही",
+    "नहीं मिला"
+  ],
+  "Motion (PIR)": [
+    "हालचाल (PIR)",
+    "गति (PIR)"
+  ],
+  "Warming up": [
+    "तयार होत आहे",
+    "तैयार हो रहा है"
+  ],
+  "No motion": [
+    "हालचाल नाही",
+    "गति नहीं"
+  ],
+  "Drive interlock": [
+    "हालचाल प्रतिबंधक",
+    "गति इंटरलॉक"
+  ],
+  "Probe stowed": [
+    "प्रोब वर",
+    "प्रोब ऊपर"
+  ],
+  "Drive inhibited": [
+    "हालचाल रोखली",
+    "गति रोकी गई"
+  ],
+  "Camera pan": [
+    "कॅमेरा फिरवा",
+    "कैमरा घुमाएँ"
+  ],
+  "Commanded angle:": [
+    "दिलेला कोन:",
+    "निर्देशित कोण:"
+  ],
+  "Pan angle": [
+    "फिरण्याचा कोन",
+    "घुमाव का कोण"
+  ],
+  "Apply angle": [
+    "कोन लागू करा",
+    "कोण लागू करें"
+  ],
+  "Soil probe": [
+    "मातीचा प्रोब",
+    "मिट्टी का प्रोब"
+  ],
+  "Stow command settled": [
+    "प्रोब वर करण्याची कमांड पूर्ण",
+    "प्रोब ऊपर करने की कमांड पूरी"
+  ],
+  "Sample position settled": [
+    "नमुना स्थितीची कमांड पूर्ण",
+    "नमूना स्थिति की कमांड पूरी"
+  ],
+  "Moving / position uncertain": [
+    "हालचाल / स्थिती अनिश्चित",
+    "गति / स्थिति अनिश्चित"
+  ],
+  "No status": [
+    "स्थिती उपलब्ध नाही",
+    "स्थिति उपलब्ध नहीं"
+  ],
+  "Lower probe": [
+    "प्रोब खाली करा",
+    "प्रोब नीचे करें"
+  ],
+  "Raise / stow probe": [
+    "प्रोब वर घ्या",
+    "प्रोब ऊपर करें"
+  ],
+  "Waiting for Sensor UNO acknowledgment…": [
+    "सेन्सर UNO च्या पुष्टीची प्रतीक्षा…",
+    "सेंसर UNO की पुष्टि की प्रतीक्षा…"
+  ],
+  "Stop and disarm the robot before moving servos. Angles are commands, not measured positions. Calibrate the soil sensor and probe travel before use; verify stow physically.": [
+    "सर्व्हो हलवण्यापूर्वी रोबोट थांबवा व नियंत्रण बंद करा. कोन हे कमांड आहेत, प्रत्यक्ष मोजमाप नाहीत. वापरापूर्वी माती सेन्सर व प्रोब कॅलिब्रेट करा; प्रोब वर असल्याची प्रत्यक्ष खात्री करा.",
+    "सर्वो हिलाने से पहले रोबोट रोकें और गति बंद करें। कोण कमांड हैं, मापी गई स्थितियाँ नहीं। उपयोग से पहले मिट्टी सेंसर और प्रोब कैलिब्रेट करें; प्रोब ऊपर होने की प्रत्यक्ष पुष्टि करें।"
+  ],
+  "Sensor controller could not be reached.": [
+    "सेन्सर कंट्रोलरशी संपर्क झाला नाही.",
+    "सेंसर नियंत्रक से संपर्क नहीं हुआ।"
+  ],
+  "Camera angle command acknowledged.": [
+    "कॅमेरा कोन कमांडची पुष्टी झाली.",
+    "कैमरा कोण कमांड की पुष्टि हुई।"
+  ],
+  "Stow command settled. Visually verify probe before driving.": [
+    "प्रोब वर करण्याची कमांड पूर्ण. चालवण्यापूर्वी प्रत्यक्ष खात्री करा.",
+    "प्रोब ऊपर करने की कमांड पूरी। चलाने से पहले प्रत्यक्ष पुष्टि करें।"
+  ],
+  "Probe insertion command settled. Inspect the sensor reading.": [
+    "प्रोब खाली करण्याची कमांड पूर्ण. सेन्सर नोंद तपासा.",
+    "प्रोब नीचे करने की कमांड पूरी। सेंसर रीडिंग जाँचें।"
+  ],
+  "Servo acknowledgment not confirmed. Check the hardware; verify the probe position before driving.": [
+    "सर्व्हो कमांडची पुष्टी नाही. हार्डवेअर तपासा; चालवण्यापूर्वी प्रोबची स्थिती तपासा.",
+    "सर्वो कमांड की पुष्टि नहीं। हार्डवेयर जाँचें; चलाने से पहले प्रोब की स्थिति जाँचें।"
+  ],
+  "Servo acknowledgment missing; inspect the hardware.": [
+    "सर्व्होची पुष्टी मिळाली नाही; हार्डवेअर तपासा.",
+    "सर्वो की पुष्टि नहीं मिली; हार्डवेयर जाँचें।"
+  ],
+  "e.g. Baramati, Maharashtra": [
+    "उदा. बारामती, महाराष्ट्र",
+    "जैसे बारामती, महाराष्ट्र"
+  ],
+  "Maharashtra": [
+    "महाराष्ट्र",
+    "महाराष्ट्र"
+  ],
+  "e.g. Pune": [
+    "उदा. पुणे",
+    "जैसे पुणे"
+  ],
+  "e.g. Onion": [
+    "उदा. कांदा",
+    "जैसे प्याज"
+  ],
+  "High": [
+    "उच्च",
+    "उच्च"
+  ],
+  "Medium": [
+    "मध्यम",
+    "मध्यम"
+  ],
+  "Low": [
+    "कमी",
+    "कम"
+  ],
+  "High Trust": [
+    "उच्च विश्वास",
+    "उच्च विश्वास"
+  ],
+  "Medium Trust": [
+    "मध्यम विश्वास",
+    "मध्यम विश्वास"
+  ],
+  "Low Trust": [
+    "कमी विश्वास",
+    "कम विश्वास"
+  ]
+}

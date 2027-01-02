@@ -83,3 +83,7 @@ A separate authenticated **Robot controls** page adds Wi-Fi manual and explicitl
 ## Dual UNO field monitoring
 
 The robot now supports a separate Sensor UNO (flame, PIR, DHT11/DHT22, analog soil moisture, camera pan servo, soil probe servo) on the DevKit's other hardware UART. The motor UNO keeps ultrasonic/servo obstacle scanning and its original pin assignments. See [two-UNO setup and calibration](hardware/DUAL_UNO_SETUP.md). The DevKit default requires a fresh sensor-controller stow acknowledgment before movement; for motor-only bench setup with no probe, see the explicit option in the guide. Sensor values and servo acknowledgments appear under Robot controls; missing sensor values are not fabricated. Upload the new DevKit and Sensor UNO sketches.
+
+### Workspace language
+
+Use the globe/language menu on the login page or in the dashboard header to switch between English, मराठी (Marathi) and हिंदी (Hindi). The selection is stored locally in the browser. The agriculture chatbot and plant assessment default to that language; each also has its own answer/result language selector. If a camera scan or auto-scan is already running, the new default is applied after the scan session stops. Existing AI responses, saved reports, live source data and unmatched server messages remain in their original language. No changes to ESP32 or Arduino firmware, API endpoints, or motor commands are required.
