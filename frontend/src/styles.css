@@ -90,3 +90,24 @@ button:focus-visible,a:focus-visible {outline:2px solid #518b59;outline-offset:3
 @media(max-width:650px) {.language-picker{gap:4px;padding:4px 6px}.language-picker>span{display:none}.language-picker select{min-width:68px;font-size:12px}.topbar .crumb{font-size:11px}.farm-tools{padding:14px}.farm-tool-grid{gap:8px}.farm-tool{padding:11px;gap:7px;min-height:78px;flex-wrap:wrap}.farm-tool-icon{width:36px;height:36px}.farm-tool strong{font-size:12px}.farm-tool>svg{display:none}.auth-language{margin-bottom:15px}.top-actions{gap:6px}.page-heading h1{font-size:25px}}
 
 html[lang="mr"] h1,html[lang="mr"] h2,html[lang="mr"] h3,html[lang="mr"] h4,html[lang="hi"] h1,html[lang="hi"] h2,html[lang="hi"] h3,html[lang="hi"] h4 {font-family:inherit;letter-spacing:0;line-height:1.4}
+
+/* Unified camera-first robot dashboard. The video and photo are always before drive controls. */
+.robot-camera-top {grid-column:1/-1;min-width:0}
+.robot-camera-top .cam-workspace {grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:17px}
+.robot-camera-top .cam-results {grid-column:auto;min-width:0}
+.robot-camera-top .cam-scan-panel {grid-column:1/-1}
+.robot-camera-top .cam-view,.robot-camera-top .cam-empty,.robot-camera-top .cam-snapshot {aspect-ratio:4/3;width:100%}
+.robot-camera-top .cam-snapshot {display:block;max-height:none;object-fit:contain}
+.robot-camera-top .cam-empty {min-height:0;padding:18px}
+.robot-camera-top .cam-assessment {display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.robot-camera-top .cam-details {min-width:0;max-height:240px;overflow:auto;overscroll-behavior:contain;padding-right:5px}
+.cam-scan-controls {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.cam-scan-controls .cam-auto {margin-top:0}
+.cam-manual-controls {min-width:0;display:grid;gap:12px}
+.cam-manual-controls .cam-field-grid {margin:0}
+.robot-drive-active {padding-bottom:66px}
+.robot-floating-stop {position:fixed;bottom:max(18px,env(safe-area-inset-bottom));right:22px;z-index:30;display:flex;align-items:center;gap:8px;justify-content:center;max-width:calc(100vw - 28px);padding:12px 18px;border:1px solid #963e32;border-radius:12px;background:#a33f32;color:white;font-size:13px;font-weight:700;box-shadow:0 5px 20px #5f252b36}
+.robot-floating-stop:disabled {opacity:.8;cursor:wait}
+.farm-tool-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1000px) {.robot-camera-top .cam-workspace{grid-template-columns:minmax(0,1fr)}.robot-camera-top .cam-results,.robot-camera-top .cam-scan-panel{grid-column:auto}.robot-camera-top .cam-details{max-height:none;overflow:visible}.farm-tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px) {.cam-scan-controls{grid-template-columns:minmax(0,1fr);gap:13px}.robot-floating-stop{right:14px;bottom:max(12px,env(safe-area-inset-bottom));padding:12px 15px}.robot-camera-top .cam-empty{aspect-ratio:4/3}}

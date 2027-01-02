@@ -119,21 +119,6 @@ export default function Esp32Camera() {
       {error&&<div className="cam-notice" role="alert"><AlertCircle size={18}/><span>{t(String(error))}</span></div>}
       <p className="cam-help">{t("Keep the camera and laptop on the same trusted 2.4 GHz Wi-Fi. If capturing while streaming fails, pause the stream and retry.")}</p>
     </section>
-    <section className="panel cam-scan-panel">
-      <div className="cam-panel-heading"><div><h3><ScanLine size={20}/> {t("Plant disease monitoring")}</h3><p>{t("One photo per scan, analysed with Gemini Vision.")}</p></div><span className={"cam-tag "+(auto?"active":"")}>{auto?t("Auto scan on"):t("Manual mode")}</span></div>
-      <div className="cam-field-grid">
-        <label>{t("Crop (optional)")}<input value={crop} onChange={e=>setCrop(e.target.value)} maxLength={100} placeholder={t("e.g. Tomato")} disabled={busy||auto}/></label>
-        <label>{t("Result language")}<select value={language} onChange={e=>setLanguage(e.target.value)} disabled={busy||auto}><option value="Marathi">मराठी</option><option value="Hindi">हिंदी</option><option value="English">English</option></select></label>
-      </div>
-      <button className="primary full" disabled={!config?.configured||busy||auto||loading} onClick={()=>void scan()}><Camera size={17}/> {busy?t("Capturing & analysing…"):t("Capture & analyse now")}</button>
-      <div className="cam-auto">
-        <div><h4><Clock3 size={17}/> {t("Automatic analysis")}</h4><p>{t("Start auto-scan to capture and analyse a new photo repeatedly.")}</p></div>
-        <label>{t("Wait after each scan")}<select value={interval} disabled={auto||busy} onChange={e=>setIntervalSeconds(Number(e.target.value))}><option value={30}>{t("30 seconds")}</option><option value={60}>{t("1 minute")}</option><option value={120}>{t("2 minutes")}</option><option value={300}>{t("5 minutes")}</option></select></label>
-        <button className={auto?"cam-stop":"primary full"} disabled={!config?.configured||loading||(!auto&&busy)} onClick={()=>setAuto(!auto)}>{auto?<><Square size={16}/> {t("Stop auto scan")}</>:<><Play size={16}/> {t("Start auto scan")}</>}</button>
-        <small>{busy?t("A scan is in progress."):auto?t("Next scan runs after the selected interval."):t("Automatic scanning is off.")}</small>
-      </div>
-      <p className="cam-help">{t("Each scan sends a still image to Gemini and may use API quota. Automatic scans stop when you leave this page, on errors, or when you press Stop. An already-started request may finish.")}</p>
-    </section>
     <section className="panel cam-results">
       <div className="cam-panel-heading"><div><h3><Leaf size={20}/> {t("Latest plant assessment")}</h3><p>{result?timestamp(result.captured_at):t("Captured photo and AI observations appear here.")}</p></div>{result&&<a className="cam-secondary" download={"plant-"+result.captured_at.replace(/[:.]/g,"-")+".jpg"} href={result.photo}><Download size={15}/> {t("Save photo")}</a>}</div>
       {!result?<div className="cam-empty">{busy?<><span className="spinner cam-spinner"/> {t("Capturing photo and analysing plant health…")}</>:<><Camera size={34}/><b>{t("No scan yet")}</b><span>{t("Start a manual or automatic scan.")}</span></>}</div>:
@@ -152,6 +137,25 @@ export default function Esp32Camera() {
         </div>
       </div>}
       {records.length>1&&<div className="cam-history"><h4>{t("Recent scans")} <span>{t("Current page only")}</span></h4><div>{records.map((item,i)=><button className={selected===i?"selected":""} key={item.captured_at} onClick={()=>setSelected(i)}><img src={item.photo} alt={t("Plant scan ")+(i+1)}/><span>{new Date(item.captured_at).toLocaleTimeString()}</span></button>)}</div></div>}
+    </section>
+    <section className="panel cam-scan-panel">
+      <div className="cam-panel-heading"><div><h3><ScanLine size={20}/> {t("Plant disease monitoring")}</h3><p>{t("One photo per scan, analysed with Gemini Vision.")}</p></div><span className={"cam-tag "+(auto?"active":"")}>{auto?t("Auto scan on"):t("Manual mode")}</span></div>
+      <div className="cam-scan-controls">
+      <div className="cam-manual-controls">
+      <div className="cam-field-grid">
+        <label>{t("Crop (optional)")}<input value={crop} onChange={e=>setCrop(e.target.value)} maxLength={100} placeholder={t("e.g. Tomato")} disabled={busy||auto}/></label>
+        <label>{t("Result language")}<select value={language} onChange={e=>setLanguage(e.target.value)} disabled={busy||auto}><option value="Marathi">मराठी</option><option value="Hindi">हिंदी</option><option value="English">English</option></select></label>
+      </div>
+      <button className="primary full" disabled={!config?.configured||busy||auto||loading} onClick={()=>void scan()}><Camera size={17}/> {busy?t("Capturing & analysing…"):t("Capture & analyse now")}</button>
+      </div>
+      <div className="cam-auto">
+        <div><h4><Clock3 size={17}/> {t("Automatic analysis")}</h4><p>{t("Start auto-scan to capture and analyse a new photo repeatedly.")}</p></div>
+        <label>{t("Wait after each scan")}<select value={interval} disabled={auto||busy} onChange={e=>setIntervalSeconds(Number(e.target.value))}><option value={30}>{t("30 seconds")}</option><option value={60}>{t("1 minute")}</option><option value={120}>{t("2 minutes")}</option><option value={300}>{t("5 minutes")}</option></select></label>
+        <button className={auto?"cam-stop":"primary full"} disabled={!config?.configured||loading||(!auto&&busy)} onClick={()=>setAuto(!auto)}>{auto?<><Square size={16}/> {t("Stop auto scan")}</>:<><Play size={16}/> {t("Start auto scan")}</>}</button>
+        <small>{busy?t("A scan is in progress."):auto?t("Next scan runs after the selected interval."):t("Automatic scanning is off.")}</small>
+      </div>
+      </div>
+      <p className="cam-help">{t("Each scan sends a still image to Gemini and may use API quota. Automatic scans stop when you leave this page, on errors, or when you press Stop. An already-started request may finish.")}</p>
     </section>
   </div>;
 }

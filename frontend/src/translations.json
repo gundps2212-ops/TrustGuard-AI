@@ -1446,5 +1446,17 @@
   "Low Trust": [
     "कमी विश्वास",
     "कम विश्वास"
+  ],
+  "Robot & camera": [
+    "रोबोट आणि कॅमेरा",
+    "रोबोट और कैमरा"
+  ],
+  "View the live camera and crop scans, then control the robot and field sensors.": [
+    "थेट कॅमेरा व पिकांचे स्कॅन पहा, त्यानंतर रोबोट आणि शेतातील सेन्सर नियंत्रित करा.",
+    "लाइव कैमरा और फसल स्कैन देखें, फिर रोबोट और खेत के सेंसर नियंत्रित करें।"
+  ],
+  "Camera and AI analysis above use the separate ESP32-CAM. They do not issue motor commands.": [
+    "वरील कॅमेरा व AI विश्लेषण स्वतंत्र ESP32-CAM वापरतात. ते मोटर कमांड पाठवत नाहीत.",
+    "ऊपर का कैमरा और AI विश्लेषण अलग ESP32-CAM उपयोग करते हैं। वे मोटर कमांड नहीं भेजते।"
   ]
 }
